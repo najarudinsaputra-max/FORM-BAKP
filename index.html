@@ -2,7 +2,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
 <style>
-#bk{position:fixed;inset:0;z-index:999999;background:#E4ECE8;font:13px 'Plus Jakarta Sans',sans-serif;color:#2F3F38;display:flex;overflow:hidden}
+#bk{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:999999;background:#E4ECE8;font:13px 'Plus Jakarta Sans',sans-serif;color:#2F3F38;display:flex;overflow:hidden}
 #bk *{box-sizing:border-box}#bk button,#bk input,#bk select,#bk textarea{font:inherit}
 #bk .sb{width:210px;background:#3F5148;color:#fff;border-radius:0 24px 24px 0;display:flex;flex-direction:column;padding:16px 12px;flex-shrink:0}
 #bk .av{width:54px;height:54px;border-radius:50%;background:#3F5148;border:3px solid #C9A02F;color:#C9A02F;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 8px}
@@ -44,14 +44,21 @@
 #bk .lg{margin:auto;width:100%;max-width:380px;padding:16px}
 #bk .sk{background:linear-gradient(90deg,#e5ebe8,#f3f6f4,#e5ebe8);height:90px;border-radius:16px;animation:sk 1.2s infinite;background-size:200%}@keyframes sk{to{background-position:-200% 0}}
 #bk .st,#bk .btn{transition:transform .2s}
+#bk .sb{transition:width .25s}
+#bk .sb.mini{width:64px;padding:16px 8px}
+#bk .sb.mini .tx,#bk .sb.mini .hid{display:none}
+#bk .sb.mini .nb{justify-content:center;padding:10px 0}
+#bk .sb.mini .av{width:38px;height:38px;font-size:11px}
+#bk .tg{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;margin:0 0 10px auto}
+#bk .sb.mini .tg{margin:0 auto 10px}#bk .tg svg{width:16px;height:16px;color:#fff}
 #bk .lov{position:fixed;inset:0;z-index:8;background:rgba(15,25,20,.62);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:16px}
 #bk .lbox{background:#fff;border-radius:18px;padding:26px 34px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 #bk .lbox b{font-size:14px}#bk .lbox span{color:#8A9A93;font-size:11px}
 #bk .spin{width:44px;height:44px;border:4px solid #e5ebe8;border-top-color:#C9A02F;border-radius:50%;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}#bk .st:hover{transform:translateY(-2px)}
 @media(min-width:821px){#bk .lg{margin:auto auto auto 7%}}
-@media(max-width:820px){#bk .lg{margin:auto auto 18px}}
+@media(max-width:820px){#bk .lg{margin:auto;padding:12px}#bk .lg .card{padding:20px!important}}
 @media(max-width:820px){#bk .sb{display:none}#bk .mn{padding:14px 12px 96px}#bk .g3,#bk .g2{grid-template-columns:1fr}
-#bk .bn{display:flex;position:fixed;left:10px;right:10px;bottom:10px;background:#3F5148;border-radius:20px;padding:6px;justify-content:space-around;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:4}
+#bk .bn{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#3F5148;border-radius:20px;padding:6px;justify-content:space-around;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:4}
 #bk .bn button{background:none;border:0;color:#cdd8d2;display:flex;flex-direction:column;align-items:center;font-size:9px;gap:2px;padding:6px 8px;border-radius:14px;flex:1}#bk .bn button svg{width:18px;height:18px;color:#C9A02F}#bk .bn button.on{background:#E4ECE8;color:#2F3F38}}
 </style>
 <div id="bk"></div>
@@ -106,7 +113,7 @@ function toast(m){const e=document.createElement('div');e.className='toast';e.te
 function modal(h,w){closeM();const e=document.createElement('div');e.className='md'+(w?' w':'');e.id='mdl';e.innerHTML='<div>'+h+'</div>';e.onclick=x=>{if(x.target===e)closeM()};$('bk').appendChild(e);ic()}
 function closeM(){const e=$('mdl');if(e)e.remove()}
 const skel=()=>'<div class="g3"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>';
-function injectPWA(){try{const m={name:'BAKP Maintenance',short_name:'BAKP',start_url:'.',display:'standalone',background_color:'#E4ECE8',theme_color:'#3F5148',icons:[{src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#3F5148"/><text x="48" y="62" font-size="40" text-anchor="middle" fill="#C9A02F" font-family="Arial" font-weight="bold">BK</text></svg>'),sizes:'any',type:'image/svg+xml'}]};
+function injectPWA(){try{if(!document.querySelector('meta[name=viewport]')){const v=document.createElement('meta');v.name='viewport';v.content='width=device-width, initial-scale=1, viewport-fit=cover';document.head.appendChild(v)}const m={name:'BAKP Maintenance',short_name:'BAKP',start_url:'.',display:'standalone',background_color:'#E4ECE8',theme_color:'#3F5148',icons:[{src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#3F5148"/><text x="48" y="62" font-size="40" text-anchor="middle" fill="#C9A02F" font-family="Arial" font-weight="bold">BK</text></svg>'),sizes:'any',type:'image/svg+xml'}]};
  const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l);
  if('serviceWorker' in navigator){const u=URL.createObjectURL(new Blob(["self.addEventListener('fetch',()=>{});"],{type:'text/javascript'}));navigator.serviceWorker.register(u).catch(()=>{})}}catch(e){}}
 
@@ -149,14 +156,16 @@ async function logout(){try{if(!IS_PREVIEW){if(S.u.role==='admin')await sb.auth.
 function shell(){
  setBg(0);
  const nv=NAV.filter(n=>!n[3]||S.u.role==='admin');
+ if(S.mini===undefined){let v=null;try{v=localStorage.getItem('bk_mini')}catch(e){}S.mini=v===null?innerWidth<1100:v==='1'}
  $('bk').innerHTML=`${IS_PREVIEW?'<div class="pvb">MODE PREVIEW AKTIF</div>':''}
- <aside class="sb"><div class="av">${esc((S.u.nama||'U').slice(0,2).toUpperCase())}</div><div style="text-align:center;font-weight:800;font-size:12px">${esc(S.u.nama)}</div><div style="text-align:center;margin:4px 0 18px"><span class="bd" style="background:#C9A02F;color:#fff">${S.u.role==='admin'?'ADMIN':'USER'}</span></div>
- ${nv.map(n=>`<button class="nb" id="n_${n[0]}" onclick="go('${n[0]}')"><i data-lucide="${n[2]}"></i>${n[1]}</button>`).join('')}
- <div style="flex:1"></div><button class="nb" onclick="logout()"><i data-lucide="log-out"></i>Keluar Akun</button></aside>
+ <aside class="sb${S.mini?' mini':''}" id="sb"><button class="tg" id="tg" title="Perkecil / perbesar menu" onclick="togSb()"><i data-lucide="${S.mini?'panel-left-open':'panel-left-close'}"></i></button><div class="av">${esc((S.u.nama||'U').slice(0,2).toUpperCase())}</div><div class="hid" style="text-align:center;font-weight:800;font-size:12px">${esc(S.u.nama)}</div><div class="hid" style="text-align:center;margin:4px 0 18px"><span class="bd" style="background:#C9A02F;color:#fff">${S.u.role==='admin'?'ADMIN':'USER'}</span></div>
+ ${nv.map(n=>`<button class="nb" id="n_${n[0]}" title="${n[1]}" onclick="go('${n[0]}')"><i data-lucide="${n[2]}"></i><span class="tx">${n[1]}</span></button>`).join('')}
+ <div style="flex:1"></div><button class="nb" title="Keluar Akun" onclick="logout()"><i data-lucide="log-out"></i><span class="tx">Keluar Akun</span></button></aside>
  <main class="mn" id="mn"></main>
  <nav class="bn">${nv.map(n=>`<button id="m_${n[0]}" onclick="go('${n[0]}')"><i data-lucide="${n[2]}"></i>${n[1].split(' ')[0]}</button>`).join('')}</nav>`;
  go('dash');
 }
+function togSb(){S.mini=!S.mini;try{localStorage.setItem('bk_mini',S.mini?'1':'0')}catch(e){}$('sb').classList.toggle('mini',S.mini);$('tg').innerHTML=`<i data-lucide="${S.mini?'panel-left-open':'panel-left-close'}"></i>`;ic()}
 function go(v){S.v=v;document.querySelectorAll('#bk .nb,#bk .bn button').forEach(b=>b.classList.remove('on'));['n_','m_'].forEach(p=>{const e=$(p+v);if(e)e.classList.add('on')});
  const f={dash:vDash,new:vNew,list:vList,mst:vMst,set:vSet}[v];$('mn').innerHTML=skel();f().then(ic).catch(e=>{console.error(e);$('mn').innerHTML='<div class="card em">Gagal memuat: '+esc(e.message)+'</div>'})}
 function vNew(){return Promise.resolve().then(()=>{$('mn').innerHTML=`<div class="hd"><div><h2>Buat BAKP</h2><div class="sub">Pilih kategori form</div></div></div><div class="g3">${Object.keys(CAT).map(k=>`<div class="st" style="background:${CAT[k].c}" onclick="openForm('${k}')"><small>Kategori</small><b style="font-size:18px">${CAT[k].n}</b><i data-lucide="file-plus"></i></div>`).join('')}</div>`})}
@@ -240,16 +249,21 @@ async function openForm(cat,id,dup){
  <div style="margin-top:10px"><button class="btn g" onclick="$('phf').click()"><i data-lucide="camera"></i>Upload Foto (maks. 5, otomatis dikompres)</button><input type="file" id="phf" accept="image/*" multiple hidden onchange="addPh(this)"><span class="sub" id="phc"></span><div class="ph" id="phs"></div></div></div>
  <div class="card"><div class="sec">Vendor yang Direkomendasikan</div><div class="gf">${fld('vendor_rekomendasi','Vendor Rekomendasi',b.vendor_rekomendasi,'text','list="dl_v"')}</div><div style="margin-top:12px">${ta('alasan','Alasan',b.alasan,2)}</div></div>
  <div class="card"><div class="sec">Timestamp Tanggal</div><div class="gf">${TS.map(x=>fld(x[0],x[1],b[x[0]],'date')).join('')}</div></div>
- <div class="card"><div class="sec">Tanda Tangan Digital</div><div class="gf">${c.sig.map((s,i)=>{const o=ed.sigs.find(z=>z.urutan===i);return `<div><div class="sub" style="font-weight:700;text-transform:uppercase">${s[0]} - ${s[1]}</div><input id="sn${i}" list="dl_g" placeholder="Nama penandatangan" value="${esc(o?.nama||'')}" style="margin:6px 0"><canvas class="sg" id="sc${i}" width="400" height="150"></canvas><button class="btn s g" onclick="clrPad(${i})" style="margin-top:6px">Hapus Tanda Tangan</button></div>`}).join('')}</div></div>
+ <div class="card"><div class="sec">Tanda Tangan Digital</div><div class="gf">${c.sig.map((s,i)=>{const o=ed.sigs.find(z=>z.urutan===i);return `<div><div class="sub" style="font-weight:700;text-transform:uppercase">${s[0]} - ${s[1]}</div><input id="sn${i}" list="dl_g" placeholder="Nama penandatangan" value="${esc(o?.nama||'')}" style="margin:6px 0"><canvas class="sg" id="sc${i}" width="600" height="225"></canvas><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn s g" onclick="$('su${i}').click()"><i data-lucide="upload"></i>Upload JPG</button><button class="btn s g" onclick="clrPad(${i})"><i data-lucide="eraser"></i>Hapus</button><input type="file" id="su${i}" accept="image/jpeg,image/png,.jpg,.jpeg" hidden onchange="upSig(${i},this)"></div><div class="sub" style="margin-top:4px">Tanda tangan langsung di kotak, atau upload file JPG.</div></div>`}).join('')}</div></div>
  <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn g" onclick="go('list')">Batal</button><button class="btn d" onclick="saveB('Draft')">Simpan Draft</button><button class="btn" onclick="saveB('${b.status&&b.status!=='Draft'?b.status:'Diajukan'}')">Simpan & Ajukan</button></div>`;
  S.pads=c.sig.map((s,i)=>{const cv=$('sc'+i),p={c:cv,has:false};initPad(cv,p);const o=ed.sigs.find(z=>z.urutan===i);if(o&&o.ttd){const im=new Image();im.onload=()=>{cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);p.has=true};im.src=o.ttd}return p});
  rPh();ic();window.scrollTo(0,0);$('mn').scrollTop=0;
 }
 function fillStore(v){const s=S.ref.st.find(x=>x.nama_store===v);if(s){if(!g('lokasi'))$('f_lokasi').value=s.lokasi||'';if(!g('masa_sewa_sampai'))$('f_masa_sewa_sampai').value=s.masa_sewa_sampai||''}}
-function initPad(c,p){const x=c.getContext('2d');x.lineWidth=3;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1f2d27';let d=false;
+function initPad(c,p){const x=c.getContext('2d');x.lineWidth=4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1f2d27';let d=false;
  const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
  c.onpointerdown=e=>{d=true;c.setPointerCapture(e.pointerId);const[a,b]=pos(e);x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b+.1);x.stroke();p.has=true;e.preventDefault()};
  c.onpointermove=e=>{if(!d)return;const[a,b]=pos(e);x.lineTo(a,b);x.stroke();x.beginPath();x.moveTo(a,b)};c.onpointerup=c.onpointercancel=()=>d=false}
+function upSig(i,inp){const f=inp.files[0];inp.value='';if(!f)return;
+ if(!/^image\/(jpeg|png)$/.test(f.type))return toast('Format file harus JPG atau PNG');if(f.size>5*1024*1024)return toast('Ukuran file maksimal 5 MB');
+ const p=S.pads[i],c=p.c,x=c.getContext('2d'),im=new Image(),u=URL.createObjectURL(f);
+ im.onload=()=>{x.clearRect(0,0,c.width,c.height);const k=Math.min(c.width/im.width,c.height/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(c.width-w)/2,(c.height-h)/2,w,h);p.has=true;URL.revokeObjectURL(u);toast('Tanda tangan berhasil diunggah')};
+ im.onerror=()=>toast('Gagal membaca gambar');im.src=u}
 function clrPad(i){const p=S.pads[i];p.c.getContext('2d').clearRect(0,0,p.c.width,p.c.height);p.has=false}
 
 // ---- Foto: kompres otomatis & Google Drive ----
