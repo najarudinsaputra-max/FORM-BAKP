@@ -267,7 +267,7 @@ async function saveB(status){
 }
 
 // ================= CETAK / PREVIEW DOKUMEN =================
-const DOC_CSS=`.dc{font:11px Arial,sans-serif;color:#000;width:100%;max-width:780px;margin:auto}.dc table{width:100%;border-collapse:collapse}.dc td,.dc th{border:1px solid #333;padding:4px 6px;vertical-align:top}.dc .l{width:34%;font-weight:bold}.dc h3{text-align:center;margin:8px 0;font-size:14px}.dc .hh td{text-align:center;font-weight:bold;font-size:10px}.dc .sg td{text-align:center;height:auto}.dc .sg img{height:60px;max-width:100%}.dc .ph{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.dc .ph img{width:150px;height:110px;object-fit:cover;border:1px solid #999}.dc .b{background:#e9e9e9;font-weight:bold}`;
+const DOC_CSS=`.dc{font:10px Arial,sans-serif;color:#000;width:100%;max-width:780px;margin:auto}.dc table{width:100%;border-collapse:collapse}.dc td,.dc th{border:1px solid #333;padding:2px 5px;vertical-align:top}.dc .l{width:34%;font-weight:bold}.dc h3{text-align:center;margin:5px 0;font-size:13px}.dc .hh td{text-align:center;font-weight:bold;font-size:9px}.dc .sg td{text-align:center}.dc .sg img{height:46px;max-width:100%}.dc .dph{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.dc .dph img{width:135px;height:95px;object-fit:cover;border:1px solid #999}.dc .b{background:#e9e9e9;font-weight:bold}`;
 function docHTML(b,it,sg,ph){const c=CAT[b.kategori],r=(l,v)=>`<tr><td class="l">${l}</td><td>${esc(v||'')}</td></tr>`;
  return `<div class="dc"><table class="hh"><tr><td style="width:30%">MAINTENANCE DEPARTMENT<br>FORM KLARIFIKASI PEKERJAAN /<br>PENGADAAN BARANG + REKOMENDASI</td><td>KAWAN LAMA RETAIL<br>${c.t}</td><td style="width:22%">${esc(b.no_dokumen)}</td></tr></table>
  <h3>BERITA ACARA KLARIFIKASI PEKERJAAN</h3>
@@ -275,15 +275,27 @@ function docHTML(b,it,sg,ph){const c=CAT[b.kategori],r=(l,v)=>`<tr><td class="l"
  <table style="margin-top:6px"><tr class="b"><td colspan="2">NO. PENJELASAN KERUSAKAN / PEKERJAAN</td></tr>${r('1. Identifikasi masalah dari vendor',b.identifikasi_masalah)}
  <tr><td class="l">2. Luas / jumlah unit yang bermasalah</td><td><table><tr class="b"><td>ITEM KERUSAKAN</td><td>EST VOLUME PEKERJAAN</td></tr>${it.map(x=>`<tr><td>${esc(x.item_kerusakan)}</td><td>${esc(x.est_volume)}</td></tr>`).join('')}</table></td></tr>
  ${r('3. Metode teknis pekerjaan',b.metode_teknis)}${r('4. Spesifikasi material yang digunakan',b.spesifikasi_material)}${r('5. Alat bantu yang digunakan',(b.alat_bantu||[]).join(', '))}${r('6. Jumlah pekerja',b.jumlah_pekerja!=null?b.jumlah_pekerja+' orang':'')}${r('7. Target selesai oleh vendor',b.target_selesai!=null?b.target_selesai+' hari':'')}${r('8. Lama garansi pekerjaan',b.lama_garansi)}${r('9. Pengadaan material (indent / tidak)',b.pengadaan_material)}${r('10. Lama pengiriman material',b.lama_pengiriman)}</table>
- <table style="margin-top:6px"><tr class="b"><td colspan="2">KETERANGAN TAMBAHAN</td></tr><tr><td colspan="2" style="white-space:pre-wrap">${esc(b.keterangan_tambahan)}${ph.length?'<div class="ph">'+ph.map(p=>`<img src="${p.url}">`).join('')+'</div>':''}</td></tr>
+ <table style="margin-top:6px"><tr class="b"><td colspan="2">KETERANGAN TAMBAHAN</td></tr><tr><td colspan="2" style="white-space:pre-wrap">${esc(b.keterangan_tambahan)}${ph.length?'<div class="dph">'+ph.map(p=>`<img src="${p.url}" data-id="${p.drive_id&&p.drive_id!=='preview'?p.drive_id:''}" referrerpolicy="no-referrer">`).join('')+'</div>':''}</td></tr>
  <tr class="b"><td colspan="2">VENDOR YANG DIREKOMENDASIKAN</td></tr>${r('Vendor Rekomendasi',b.vendor_rekomendasi)}${r('Alasan',b.alasan)}</table>
  <table style="margin-top:6px"><tr class="b"><td>DISCLAIMER</td></tr><tr><td>1. Vendor wajib menalangi biaya deposit kerja (apabila ada).<br>2. Vendor wajib memperhatikan aspek safety dalam memilih metode pekerjaan; apabila saat progress lapangan terjadi kecelakaan kerja, hal tersebut sepenuhnya merupakan tanggung jawab vendor tersebut.</td></tr></table>
  <table style="margin-top:6px"><tr class="b"><td colspan="2">TIMESTAMP - TANGGAL</td></tr>${TS.map(x=>r(x[1],fd(b[x[0]]))).join('')}</table>
- <table class="sg" style="margin-top:6px"><tr>${sg.map(s=>`<td class="b">${s.tahap.toUpperCase()}</td>`).join('')}</tr><tr>${sg.map(s=>`<td style="height:70px">${s.ttd?`<img src="${s.ttd}">`:''}</td>`).join('')}</tr><tr>${sg.map(s=>`<td><b>${esc(s.nama||'..........')}</b><br>${esc(s.jabatan)}</td>`).join('')}</tr></table>
+ <table class="sg" style="margin-top:6px"><tr>${sg.map(s=>`<td class="b">${s.tahap.toUpperCase()}</td>`).join('')}</tr><tr>${sg.map(s=>`<td style="height:50px">${s.ttd?`<img src="${s.ttd}">`:''}</td>`).join('')}</tr><tr>${sg.map(s=>`<td><b>${esc(s.nama||'..........')}</b><br>${esc(s.jabatan)}</td>`).join('')}</tr></table>
  ${c.lamp?`<p style="margin:8px 0 0"><b>Note Lampiran:</b></p><ol style="margin:2px 0 0 16px;padding:0">${NOTES.map(n=>`<li>${n}</li>`).join('')}</ol>`:''}</div>`}
 async function loadDoc(id){const[b]=await D.list('bakp',{id});const it=(await D.list('bakp_items',{bakp_id:id})).sort((a,x)=>a.urutan-x.urutan),sg=(await D.list('bakp_signatures',{bakp_id:id})).sort((a,x)=>a.urutan-x.urutan),ph=(await D.list('bakp_photos',{bakp_id:id})).sort((a,x)=>a.urutan-x.urutan);return docHTML(b,it,sg,ph)}
-async function showDoc(id){try{const h=await loadDoc(id);modal(`<style>${DOC_CSS}</style><div class="hd"><b>Pratinjau Dokumen</b><div><button class="btn" onclick="printDoc('${id}')"><i data-lucide="printer"></i>Cetak / Simpan PDF</button> <button class="btn g" onclick="closeM()">Tutup</button></div></div><div style="overflow:auto;background:#fff">${h}</div>`,1)}catch(e){toast(e.message)}}
-async function printDoc(id){try{const h=await loadDoc(id),w=window.open('','_blank');if(!w)return toast('Izinkan pop-up untuk mencetak');w.document.write(`<html><head><title>BAKP</title><style>@page{size:A4;margin:10mm}body{margin:0}${DOC_CSS}</style></head><body>${h}</body></html>`);w.document.close();setTimeout(()=>w.print(),600)}catch(e){toast(e.message)}}
+async function showDoc(id){try{const h=await loadDoc(id);modal(`<style>${DOC_CSS}</style><div class="hd"><b>Pratinjau Dokumen</b><div><button class="btn" onclick="printDoc('${id}')"><i data-lucide="printer"></i>Cetak / Simpan PDF</button> <button class="btn g" onclick="closeM()">Tutup</button></div></div><div style="overflow:auto;background:#fff">${h}</div>`,1);document.querySelectorAll('#mdl .dc img[data-id]').forEach(i=>i.addEventListener('error',()=>{if(i.dataset.id&&!i.dataset.f){i.dataset.f=1;i.src='https://lh3.googleusercontent.com/d/'+i.dataset.id+'=w800'}}))}catch(e){toast(e.message)}}
+async function printDoc(id){try{const h=await loadDoc(id),w=window.open('','_blank');if(!w)return toast('Izinkan pop-up untuk mencetak');
+w.document.write(`<html><head><meta charset="utf-8"><title>BAKP</title><style>@page{size:A4 portrait;margin:8mm}html,body{margin:0;padding:0;background:#fff}#w{width:194mm;overflow:hidden}#w .dc{width:194mm;max-width:none;margin:0;transform-origin:top left}${DOC_CSS}</style></head><body><div id="w">${h}</div><script>
+(function(){var d=document.querySelector('.dc'),w=document.getElementById('w'),im=[].slice.call(document.images),n=im.length,done=0,started=false;
+function fit(){var H=Math.floor(281*96/25.4)-6;d.style.transform='none';w.style.height='auto';var h=d.offsetHeight,s=Math.min(1,H/h);d.style.transform='scale('+s+')';w.style.height=Math.floor(h*s)+'px'}
+function go(){if(started)return;started=true;fit();setTimeout(function(){window.print()},250)}
+function ok(){done++;if(done>=n)go()}
+if(!n)go();else{
+ im.forEach(function(i){var fin=false;function f(){if(!fin){fin=true;ok()}}
+  function bad(){if(i.dataset.id&&!i.dataset.f){i.dataset.f=1;i.src='https://lh3.googleusercontent.com/d/'+i.dataset.id+'=w800'}else f()}
+  i.addEventListener('load',f);i.addEventListener('error',bad);
+  if(i.complete){if(i.naturalWidth)f();else bad()}});
+ setTimeout(go,15000)}
+})();<\/script></body></html>`);w.document.close()}catch(e){toast(e.message)}}
 
 // ================= MASTER DATA (Admin) =================
 async function vMst(){
