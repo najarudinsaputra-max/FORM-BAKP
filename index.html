@@ -1,0 +1,314 @@
+<!-- ===== APLIKASI BAKP (Berita Acara Klarifikasi Pekerjaan) - Satu file untuk Widget HTML/JavaScript Blogger ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<style>
+#bk{position:fixed;inset:0;z-index:999999;background:#E4ECE8;font:13px 'Plus Jakarta Sans',sans-serif;color:#2F3F38;display:flex;overflow:hidden}
+#bk *{box-sizing:border-box}#bk button,#bk input,#bk select,#bk textarea{font:inherit}
+#bk .sb{width:210px;background:#3F5148;color:#fff;border-radius:0 24px 24px 0;display:flex;flex-direction:column;padding:16px 12px;flex-shrink:0}
+#bk .av{width:54px;height:54px;border-radius:50%;background:#3F5148;border:3px solid #C9A02F;color:#C9A02F;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 8px}
+#bk .nb{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;color:#cdd8d2;cursor:pointer;margin-bottom:4px;font-weight:600;font-size:12px;border:0;background:none;width:100%;text-align:left}
+#bk .nb i,#bk .nb svg{width:16px;height:16px;color:#C9A02F}#bk .nb.on{background:#E4ECE8;color:#2F3F38}
+#bk .mn{flex:1;overflow:auto;padding:20px 24px}
+#bk .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(40,60,50,.08);margin-bottom:16px}
+#bk h2{margin:0;font-size:16px;font-weight:800}#bk .sub{color:#8A9A93;font-size:11px}
+#bk .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px;flex-wrap:wrap}
+#bk .btn{background:#C9A02F;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+#bk .btn.g{background:#fff;color:#3F5148;border:1px solid #d5e0db}#bk .btn.d{background:#3F5148}#bk .btn.r{background:#c0392b}#bk .btn.s{padding:5px 9px;font-size:11px}
+#bk .btn svg{width:14px;height:14px}
+#bk .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}#bk .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#bk .gf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#bk .st{border-radius:16px;padding:16px;color:#fff;cursor:pointer;position:relative;overflow:hidden;min-height:92px}
+#bk .st b{font-size:28px;display:block;margin-top:6px}#bk .st small{text-transform:uppercase;letter-spacing:.08em;font-size:10px;font-weight:700}
+#bk .st i,#bk .st svg{position:absolute;right:14px;top:14px;width:36px;height:36px;padding:8px;background:rgba(255,255,255,.18);border-radius:10px}
+#bk table.t{width:100%;border-collapse:collapse}#bk table.t th{font-size:10px;text-transform:uppercase;color:#8A9A93;text-align:left;padding:8px 6px;border-bottom:1px dashed #d5e0db}
+#bk table.t td{padding:9px 6px;border-bottom:1px dashed #e5ebe8;vertical-align:middle}
+#bk .wr{overflow:auto}#bk .em{text-align:center;color:#8A9A93;padding:26px;font-size:12px}
+#bk .bd{display:inline-block;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700;background:#e5ebe8}
+#bk .bd.Disetujui{background:#d9f0e1;color:#1e7d46}#bk .bd.Diajukan{background:#fdf0cc;color:#9a7410}#bk .bd.Ditolak{background:#f9d9d5;color:#b03a2e}
+#bk .f{display:block}#bk .f span{display:block;font-size:11px;font-weight:700;color:#5b6d64;margin-bottom:4px}
+#bk input,#bk select,#bk textarea{width:100%;border:1px solid #d5e0db;border-radius:10px;padding:9px 11px;background:#fff;color:#2F3F38;font-size:13px}
+#bk input:focus,#bk select:focus,#bk textarea:focus{outline:2px solid #C9A02F55;border-color:#C9A02F}
+#bk .sec{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#3F5148;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid #C9A02F;display:flex;justify-content:space-between;align-items:center}
+#bk .row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+#bk canvas.sg{width:100%;height:110px;border:1px dashed #9fb3a9;border-radius:10px;background:#fafcfb;touch-action:none}
+#bk .ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:10px}
+#bk .ph div{position:relative}#bk .ph img{width:100%;height:90px;object-fit:cover;border-radius:10px}
+#bk .ph button{position:absolute;top:4px;right:4px;border:0;background:#c0392b;color:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer}
+#bk .bn{display:none}
+#bk .md{position:fixed;inset:0;background:rgba(30,45,38,.55);display:flex;align-items:center;justify-content:center;z-index:5;padding:14px}
+#bk .md>div{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:480px;max-height:92vh;overflow:auto}
+#bk .md.w>div{max-width:860px}
+#bk .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+#bk .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#3F5148;color:#fff;padding:10px 18px;border-radius:12px;z-index:9;font-weight:600}
+#bk .pvb{position:fixed;top:0;left:0;right:0;background:#C9A02F;color:#fff;text-align:center;font-size:11px;font-weight:700;padding:3px;z-index:8}
+#bk .lg{margin:auto;width:100%;max-width:380px;padding:16px}
+#bk .sk{background:linear-gradient(90deg,#e5ebe8,#f3f6f4,#e5ebe8);height:90px;border-radius:16px;animation:sk 1.2s infinite;background-size:200%}@keyframes sk{to{background-position:-200% 0}}
+#bk .st,#bk .btn{transition:transform .2s}#bk .st:hover{transform:translateY(-2px)}
+@media(max-width:820px){#bk .sb{display:none}#bk .mn{padding:14px 12px 96px}#bk .g3,#bk .g2{grid-template-columns:1fr}
+#bk .bn{display:flex;position:fixed;left:10px;right:10px;bottom:10px;background:#3F5148;border-radius:20px;padding:6px;justify-content:space-around;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:4}
+#bk .bn button{background:none;border:0;color:#cdd8d2;display:flex;flex-direction:column;align-items:center;font-size:9px;gap:2px;padding:6px 8px;border-radius:14px;flex:1}#bk .bn button svg{width:18px;height:18px;color:#C9A02F}#bk .bn button.on{background:#E4ECE8;color:#2F3F38}}
+</style>
+<div id="bk"></div>
+<script>
+// ================= KONFIGURASI APLIKASI =================
+const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY: mode preview & data dummy hilang, terhubung 100% ke Supabase
+const SUPABASE_URL = "https://xdrlexhqggdojzgxzbeq.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_vB7oN0_liINQ9Z7il8NQmg_-Rs6Lk93";
+const DRIVE_API_URL = "https://script.google.com/macros/s/AKfycbx5oKTl9oD2AsUnKH33zXCDVlDoanX-6QaVV9nmFIFjgRaxLtKX6UYA-Cs5wUHhXu_NdA/exec"; // upload foto ke Google Drive (lihat Petunjuk Penggunaan)
+
+// ================= KONSTANTA =================
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=d=>d?String(d).slice(0,10).split('-').reverse().join('/'):'';
+const CAT={
+ LVO:{n:'LVO',t:'LOW VALUE OPEX (LVO)',lamp:1,c:'#C9A02F',sig:[['Mengajukan','Maintenance Coordinator'],['Mengetahui','Ass. Maintenance Manager'],['Menyetujui','Sr. Maintenance Manager']]},
+ PENGADAAN_BARANG:{n:'Pengadaan Barang',t:'PENGADAAN BARANG + REKOMENDASI',lamp:1,c:'#3F5148',sig:[['Mengajukan','Maintenance Coordinator'],['Mengetahui','Ass. Maintenance Manager']]},
+ CASE_KHUSUS:{n:'Case Khusus',t:'CASE KHUSUS (TTD OPS) - SITE DEV & PROJECT MANAGEMENT',lamp:0,c:'#3BA7B5',sig:[['Mengajukan','Maintenance Koordinator'],['Mengajukan','Ass. Maintenance Manager'],['Menyetujui','Sr. Maintenance Manager'],['Menyetujui','Territory Region Informa'],['Menyetujui','Operasional Director Informa']]}};
+const NOTES=['Foto, marking dan dimensi kerusakan','Detail penjelasan kerusakan','BQ vendor harus sama','Lampirkan 2 penawaran','Metode kerja Vendor dan keterangan Material (permintaan GP)'];
+const STAT=['Draft','Diajukan','Disetujui','Ditolak'];
+const TS=[['t_store_request','Tanggal Store Request'],['t_head_requester','Approved by Head Requester'],['t_admin','Approved by Admin'],['t_head_admin','Approved by Head Admin'],['t_helpdesk_issued','Helpdesk Vendor Issued to GP'],['t_helpdesk_done','Helpdesk Vendor Done'],['t_vendor_survey','Vendor Survey'],['t_penawaran','Penawaran Vendor'],['t_klarifikasi','Klarifikasi Vendor']];
+const TXT=['nama_store','lokasi','tanggung_jawab','jenis_pekerjaan','maintenance_coordinator','maintenance_officer','periode_kerja','waktu_pekerjaan','nomor_k2','identifikasi_masalah','metode_teknis','spesifikasi_material','lama_garansi','pengadaan_material','lama_pengiriman','keterangan_tambahan','vendor_rekomendasi','alasan'];
+const DT=['tanggal_klarifikasi','masa_sewa_sampai',...TS.map(x=>x[0])],NM=['lama_pekerjaan','jumlah_pekerja','target_selesai'];
+const MS={stores:{t:'Store',f:[['nama_store','Nama Store'],['lokasi','Lokasi (Kota-Provinsi)'],['masa_sewa_sampai','Masa Sewa s/d','date']]},vendors:{t:'Vendor',f:[['nama_vendor','Nama Vendor']]},signers:{t:'Penandatangan',f:[['nama','Nama'],['jabatan','Jabatan']]},app_users:{t:'Pengguna',f:[['username','Username'],['password','Password','password'],['nama','Nama Lengkap']]}};
+const NAV=[['dash','Dashboard','layout-dashboard'],['new','Buat BAKP','file-plus'],['list','Daftar BAKP','files'],['mst','Master Data','database',1],['set','Pengaturan','settings']];
+let sb=null,S={u:null,v:'dash',ed:null,pads:[],fl:{k:'',s:'',q:''},mt:'stores',ref:{}};
+
+// ================= LAPISAN DATA (Preview = memori lokal, Produksi = Supabase) =================
+const MEM={stores:[{id:'s1',nama_store:'INFORMA PADJAJARAN 21',lokasi:'Jakarta',masa_sewa_sampai:'2030-12-31'}],vendors:[{id:'v1',nama_vendor:'PT Vendor Contoh'}],signers:[{id:'g1',nama:'Zaini',jabatan:'Maintenance Coordinator'}],app_users:[{id:'u1',username:'user',password:'user',nama:'User Contoh',aktif:true}],
+ bakp:[{id:'b1',no_dokumen:'BAKP/LVO/2026/0001',kategori:'LVO',status:'Diajukan',tanggal_klarifikasi:'2026-12-01',nama_store:'INFORMA PADJAJARAN 21',lokasi:'Jakarta',jenis_pekerjaan:'Ganti keramik',calon_vendor:['PT Vendor Contoh'],alat_bantu:['Palu karet'],identifikasi_masalah:'Keramik retak',vendor_rekomendasi:'PT Vendor Contoh',created_by:'u1',created_by_name:'User Contoh',created_at:'2026-12-01T08:00:00Z'}],
+ bakp_items:[{id:'i1',bakp_id:'b1',urutan:1,item_kerusakan:'Lantai 2',est_volume:'308 m2'}],bakp_signatures:[],bakp_photos:[]};
+const D={
+ async list(t,eq){if(IS_PREVIEW)return JSON.parse(JSON.stringify(MEM[t].filter(x=>!eq||Object.keys(eq).every(k=>x[k]===eq[k]))));
+  let q=sb.from(t).select('*');if(eq)for(const k in eq)q=q.eq(k,eq[k]);const{data,error}=await q;if(error)throw error;return data||[]},
+ async ins(t,row){if(IS_PREVIEW){const r={...row,id:'x'+Math.random().toString(36).slice(2,9),created_at:new Date().toISOString()};
+   if(t==='bakp'){const y=new Date().getFullYear(),code={LVO:'LVO',PENGADAAN_BARANG:'PB',CASE_KHUSUS:'CK'}[r.kategori];r.no_dokumen=`BAKP/${code}/${y}/${String(MEM.bakp.filter(x=>x.kategori===r.kategori).length+1).padStart(4,'0')}`}
+   MEM[t].push(r);return r}
+  const{data,error}=await sb.from(t).insert(row).select().single();if(error)throw error;return data},
+ async insMany(t,rows){if(!rows.length)return;if(IS_PREVIEW){rows.forEach(r=>MEM[t].push({...r,id:'x'+Math.random().toString(36).slice(2,9)}));return}
+  const{error}=await sb.from(t).insert(rows);if(error)throw error},
+ async upd(t,id,row){if(IS_PREVIEW){const o=MEM[t].find(x=>x.id===id);Object.assign(o,row);return o}
+  const{data,error}=await sb.from(t).update(row).eq('id',id).select().single();if(error)throw error;return data},
+ async del(t,id){if(IS_PREVIEW){MEM[t]=MEM[t].filter(x=>x.id!==id);return}const{error}=await sb.from(t).delete().eq('id',id);if(error)throw error},
+ async delW(t,c,v){if(IS_PREVIEW){MEM[t]=MEM[t].filter(x=>x[c]!==v);return}const{error}=await sb.from(t).delete().eq(c,v);if(error)throw error}};
+
+// ================= UTILITAS UI =================
+const ic=()=>{try{window.lucide&&lucide.createIcons()}catch(e){}};
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;$('bk').appendChild(e);setTimeout(()=>e.remove(),2800)}
+function modal(h,w){closeM();const e=document.createElement('div');e.className='md'+(w?' w':'');e.id='mdl';e.innerHTML='<div>'+h+'</div>';e.onclick=x=>{if(x.target===e)closeM()};$('bk').appendChild(e);ic()}
+function closeM(){const e=$('mdl');if(e)e.remove()}
+const skel=()=>'<div class="g3"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>';
+function injectPWA(){try{const m={name:'BAKP Maintenance',short_name:'BAKP',start_url:'.',display:'standalone',background_color:'#E4ECE8',theme_color:'#3F5148',icons:[{src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#3F5148"/><text x="48" y="62" font-size="40" text-anchor="middle" fill="#C9A02F" font-family="Arial" font-weight="bold">BK</text></svg>'),sizes:'any',type:'image/svg+xml'}]};
+ const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l);
+ if('serviceWorker' in navigator){const u=URL.createObjectURL(new Blob(["self.addEventListener('fetch',()=>{});"],{type:'text/javascript'}));navigator.serviceWorker.register(u).catch(()=>{})}}catch(e){}}
+
+// ================= INISIALISASI & AUTH =================
+async function init(){
+ injectPWA();
+ try{
+  if(!IS_PREVIEW){const m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm');sb=m.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+   const{data}=await sb.auth.getSession();
+   if(data.session)S.u={id:data.session.user.id,nama:data.session.user.email,role:'admin'};
+   else{try{const x=sessionStorage.getItem('bk_u');if(x)S.u=JSON.parse(x)}catch(e){}}}
+ }catch(e){console.error(e)}
+ S.u?shell():loginUI();
+}
+function loginUI(){
+ $('bk').innerHTML=`${IS_PREVIEW?'<div class="pvb">MODE PREVIEW AKTIF - data lokal, tidak terhubung Supabase</div>':''}
+ <div class="lg"><div class="card" style="padding:26px"><div class="av" style="width:64px;height:64px">BK</div><h2 style="text-align:center">Berita Acara Klarifikasi Pekerjaan</h2><p class="sub" style="text-align:center;margin:4px 0 16px">Maintenance Department - Kawan Lama Retail</p>
+ <div class="tabs" style="justify-content:center"><button class="btn s d" id="tU" onclick="lt('u')">User</button><button class="btn s g" id="tA" onclick="lt('a')">Admin</button></div>
+ <div style="display:grid;gap:10px"><label class="f"><span id="l1">Username</span><input id="lg1" autocomplete="username"></label><label class="f"><span>Password</span><input id="lg2" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></label>
+ <button class="btn" style="justify-content:center" id="lgb" onclick="doLogin()">Masuk</button></div>
+ ${IS_PREVIEW?'<div style="display:flex;gap:8px;margin-top:12px"><button class="btn s g" style="flex:1;justify-content:center" onclick="quick(\'admin\')">Quick Login Admin</button><button class="btn s g" style="flex:1;justify-content:center" onclick="quick(\'user\')">Quick Login User</button></div>':''}</div></div>`;
+ S.lm='u';
+}
+function lt(m){S.lm=m;$('tU').className='btn s '+(m==='u'?'d':'g');$('tA').className='btn s '+(m==='a'?'d':'g');$('l1').textContent=m==='u'?'Username':'Email Admin'}
+function quick(r){S.u=r==='admin'?{id:'admin1',nama:'Admin Preview',role:'admin'}:{id:'u1',nama:'User Contoh',role:'user'};shell()}
+async function doLogin(){
+ const a=$('lg1').value.trim(),p=$('lg2').value;if(!a||!p)return toast('Lengkapi login');
+ if(IS_PREVIEW)return toast('Gunakan tombol Quick Login pada mode preview');
+ const b=$('lgb');b.disabled=true;
+ try{
+  if(S.lm==='a'){const{data,error}=await sb.auth.signInWithPassword({email:a,password:p});if(error)throw error;S.u={id:data.user.id,nama:data.user.email,role:'admin'}}
+  else{const{data,error}=await sb.rpc('login_user',{p_username:a,p_password:p});if(error)throw error;if(!data||!data.length)throw new Error('Username atau password salah');S.u={id:data[0].id,nama:data[0].nama,role:'user'};sessionStorage.setItem('bk_u',JSON.stringify(S.u))}
+  shell();
+ }catch(e){toast(e.message||'Login gagal');b.disabled=false}
+}
+async function logout(){try{if(!IS_PREVIEW){if(S.u.role==='admin')await sb.auth.signOut();sessionStorage.removeItem('bk_u')}}catch(e){}S.u=null;loginUI()}
+
+// ================= KERANGKA & NAVIGASI =================
+function shell(){
+ const nv=NAV.filter(n=>!n[3]||S.u.role==='admin');
+ $('bk').innerHTML=`${IS_PREVIEW?'<div class="pvb">MODE PREVIEW AKTIF</div>':''}
+ <aside class="sb"><div class="av">${esc((S.u.nama||'U').slice(0,2).toUpperCase())}</div><div style="text-align:center;font-weight:800;font-size:12px">${esc(S.u.nama)}</div><div style="text-align:center;margin:4px 0 18px"><span class="bd" style="background:#C9A02F;color:#fff">${S.u.role==='admin'?'ADMIN':'USER'}</span></div>
+ ${nv.map(n=>`<button class="nb" id="n_${n[0]}" onclick="go('${n[0]}')"><i data-lucide="${n[2]}"></i>${n[1]}</button>`).join('')}
+ <div style="flex:1"></div><button class="nb" onclick="logout()"><i data-lucide="log-out"></i>Keluar Akun</button></aside>
+ <main class="mn" id="mn"></main>
+ <nav class="bn">${nv.map(n=>`<button id="m_${n[0]}" onclick="go('${n[0]}')"><i data-lucide="${n[2]}"></i>${n[1].split(' ')[0]}</button>`).join('')}</nav>`;
+ go('dash');
+}
+function go(v){S.v=v;document.querySelectorAll('#bk .nb,#bk .bn button').forEach(b=>b.classList.remove('on'));['n_','m_'].forEach(p=>{const e=$(p+v);if(e)e.classList.add('on')});
+ const f={dash:vDash,new:vNew,list:vList,mst:vMst,set:vSet}[v];$('mn').innerHTML=skel();f().then(ic).catch(e=>{console.error(e);$('mn').innerHTML='<div class="card em">Gagal memuat: '+esc(e.message)+'</div>'})}
+function vNew(){return Promise.resolve().then(()=>{$('mn').innerHTML=`<div class="hd"><div><h2>Buat BAKP</h2><div class="sub">Pilih kategori form</div></div></div><div class="g3">${Object.keys(CAT).map(k=>`<div class="st" style="background:${CAT[k].c}" onclick="openForm('${k}')"><small>Kategori</small><b style="font-size:18px">${CAT[k].n}</b><i data-lucide="file-plus"></i></div>`).join('')}</div>`})}
+
+// ================= DASHBOARD =================
+const months6=()=>{const r=[],n=new Date();for(let i=5;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth()-i,1);r.push({k:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),l:d.toLocaleString('id-ID',{month:'short'})})}return r};
+async function myBakp(){let r=await D.list('bakp');if(S.u.role!=='admin')r=r.filter(x=>x.created_by===S.u.id);return r.sort((a,b)=>(b.created_at||'')>(a.created_at||'')?1:-1)}
+async function vDash(){
+ const rows=await myBakp(),cnt=k=>rows.filter(x=>x.kategori===k).length,ms=months6();
+ const by=ms.map(m=>rows.filter(x=>(x.created_at||'').startsWith(m.k)).length),ap=ms.map(m=>rows.filter(x=>(x.created_at||'').startsWith(m.k)&&x.status==='Disetujui').length),mx=Math.max(1,...by);
+ const bars=by.map((v,i)=>`<rect x="${22+i*46}" y="${110-v*90/mx}" width="26" height="${v*90/mx}" rx="5" fill="#C9A02F"/><text x="${35+i*46}" y="126" font-size="9" text-anchor="middle" fill="#8A9A93">${ms[i].l}</text><text x="${35+i*46}" y="${106-v*90/mx}" font-size="9" text-anchor="middle" fill="#3F5148">${v}</text>`).join('');
+ const pt=a=>a.map((v,i)=>`${30+i*48},${110-v*90/mx}`).join(' ');
+ const line=`<polyline points="${pt(by)}" fill="none" stroke="#C9A02F" stroke-width="2"/><polyline points="${pt(ap)}" fill="none" stroke="#3F5148" stroke-width="2"/>`+by.map((v,i)=>`<circle cx="${30+i*48}" cy="${110-v*90/mx}" r="3" fill="#C9A02F"/><circle cx="${30+i*48}" cy="${110-ap[i]*90/mx}" r="3" fill="#3F5148"/><text x="${30+i*48}" y="128" font-size="9" text-anchor="middle" fill="#8A9A93">${ms[i].l}</text>`).join('');
+ const tot=rows.length,C=2*Math.PI*50;let off=0;
+ const dn=Object.keys(CAT).map(k=>{const l=tot?cnt(k)/tot*C:0,s=`<circle cx="70" cy="70" r="50" fill="none" stroke="${CAT[k].c}" stroke-width="22" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`;off+=l;return s}).join('');
+ $('mn').innerHTML=`<div class="hd"><div><h2>Dashboard BAKP</h2><div class="sub">Ringkasan berita acara klarifikasi pekerjaan: LVO, Pengadaan Barang, Case Khusus</div></div><div><button class="btn g" onclick="go('dash')"><i data-lucide="refresh-cw"></i></button> <button class="btn" onclick="go('new')"><i data-lucide="plus-circle"></i>Buat BAKP</button></div></div>
+ <div class="g3" style="margin-bottom:16px">${Object.keys(CAT).map(k=>`<div class="st" style="background:${CAT[k].c}" onclick="S.fl={k:'${k}',s:'',q:''};go('list')"><small>Kategori ${CAT[k].n}</small><b>${cnt(k)} <small style="font-size:11px;text-transform:none">Dokumen</small></b><i data-lucide="file-text"></i></div>`).join('')}</div>
+ <div class="g2" style="grid-template-columns:2fr 1fr"><div class="card"><div class="sec" style="border:0;margin:0">BAKP Terbaru <a style="color:#C9A02F;cursor:pointer;font-size:11px" onclick="S.fl={k:'',s:'',q:''};go('list')">Lihat Semua ›</a></div>
+ <div class="wr">${rows.length?`<table class="t"><tr><th>No / Store</th><th>Kategori</th><th>Status</th></tr>${rows.slice(0,5).map(r=>`<tr><td><b>${esc(r.no_dokumen)}</b><div class="sub">${esc(r.nama_store)}</div></td><td>${CAT[r.kategori].n}</td><td><span class="bd ${r.status}">${r.status}</span></td></tr>`).join('')}</table>`:'<div class="em">Belum ada dokumen BAKP yang tersimpan</div>'}</div></div>
+ <div class="card"><div class="sec" style="border:0;margin:0">Statistik Bulanan</div><svg viewBox="0 0 290 135" width="100%">${bars}</svg></div></div>
+ <div class="g2" style="grid-template-columns:1fr 2fr"><div class="card"><div class="sec" style="border:0;margin:0">Proporsi Kategori</div><svg viewBox="0 0 140 140" width="100%" style="max-height:170px"><circle cx="70" cy="70" r="50" fill="none" stroke="#E4ECE8" stroke-width="22"/>${dn}<text x="70" y="72" text-anchor="middle" font-weight="800" font-size="18" fill="#2F3F38">${tot}</text><text x="70" y="84" text-anchor="middle" font-size="7" fill="#8A9A93">Total BAKP</text></svg>
+ <div class="sub" style="display:flex;justify-content:space-around">${Object.keys(CAT).map(k=>`<span style="color:${CAT[k].c}">● ${CAT[k].n} ${tot?Math.round(cnt(k)/tot*100):0}%</span>`).join('')}</div></div>
+ <div class="card"><div class="sec" style="border:0;margin:0">Tren 6 Bulan <span class="sub"><span style="color:#C9A02F">● Total</span> <span style="color:#3F5148">● Disetujui</span></span></div><svg viewBox="0 0 290 135" width="100%">${line}</svg></div></div>`;
+}
+
+// ================= DAFTAR BAKP =================
+async function vList(){
+ let rows=await myBakp();const f=S.fl,q=(f.q||'').toLowerCase();
+ rows=rows.filter(r=>(!f.k||r.kategori===f.k)&&(!f.s||r.status===f.s)&&(!q||[r.no_dokumen,r.nama_store,r.jenis_pekerjaan,r.vendor_rekomendasi].join(' ').toLowerCase().includes(q)));
+ const adm=S.u.role==='admin';
+ $('mn').innerHTML=`<div class="hd"><div><h2>Daftar BAKP</h2><div class="sub">${rows.length} dokumen</div></div><button class="btn" onclick="go('new')"><i data-lucide="plus-circle"></i>Buat BAKP</button></div>
+ <div class="card"><div class="gf" style="margin-bottom:12px"><select onchange="S.fl.k=this.value;vList().then(ic)"><option value="">Semua Kategori</option>${Object.keys(CAT).map(k=>`<option value="${k}" ${f.k===k?'selected':''}>${CAT[k].n}</option>`).join('')}</select>
+ <select onchange="S.fl.s=this.value;vList().then(ic)"><option value="">Semua Status</option>${STAT.map(s=>`<option ${f.s===s?'selected':''}>${s}</option>`).join('')}</select>
+ <input placeholder="Cari no / store / pekerjaan / vendor" value="${esc(f.q)}" onchange="S.fl.q=this.value;vList().then(ic)"></div>
+ <div class="wr">${rows.length?`<table class="t"><tr><th>No. Dokumen</th><th>Kategori</th><th>Store</th><th>Tanggal</th><th>Status</th><th></th></tr>${rows.map(r=>`<tr><td><b>${esc(r.no_dokumen)}</b><div class="sub">${esc(r.jenis_pekerjaan)}</div></td><td>${CAT[r.kategori].n}</td><td>${esc(r.nama_store)}</td><td>${fd(r.tanggal_klarifikasi)}</td>
+ <td>${adm?`<select style="padding:4px" onchange="setSt('${r.id}',this.value)">${STAT.map(s=>`<option ${r.status===s?'selected':''}>${s}</option>`).join('')}</select>`:`<span class="bd ${r.status}">${r.status}</span>`}</td>
+ <td style="white-space:nowrap"><button class="btn s g" title="Lihat/Cetak" onclick="showDoc('${r.id}')"><i data-lucide="printer"></i></button> <button class="btn s g" title="Edit" onclick="openForm('${r.kategori}','${r.id}')"><i data-lucide="pencil"></i></button> <button class="btn s g" title="Duplikat" onclick="openForm('${r.kategori}','${r.id}',1)"><i data-lucide="copy"></i></button> <button class="btn s r" title="Hapus" onclick="delB('${r.id}')"><i data-lucide="trash-2"></i></button></td></tr>`).join('')}</table>`:'<div class="em">Belum ada data</div>'}</div></div>`;
+}
+async function setSt(id,s){try{await D.upd('bakp',id,{status:s});toast('Status diperbarui')}catch(e){toast(e.message)}}
+async function delB(id){if(!confirm('Hapus BAKP ini beserta lampirannya?'))return;try{const ph=await D.list('bakp_photos',{bakp_id:id});for(const p of ph)if(!IS_PREVIEW)try{await drive('delete',{id:p.drive_id})}catch(e){}await D.del('bakp',id);toast('BAKP dihapus');go('list')}catch(e){toast(e.message)}}
+
+// ================= FORM BAKP =================
+const fld=(id,l,v,t='text',x='')=>`<label class="f"><span>${l}</span><input id="f_${id}" type="${t}" value="${esc(v??'')}" ${x}></label>`;
+const ta=(id,l,v,r=3)=>`<label class="f"><span>${l}</span><textarea id="f_${id}" rows="${r}">${esc(v??'')}</textarea></label>`;
+const sel=(id,l,v,o)=>`<label class="f"><span>${l}</span><select id="f_${id}">${o.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}</select></label>`;
+const g=id=>($('f_'+id)?.value||'').trim();
+const vrow=v=>`<div class="row"><input class="cv" list="dl_v" value="${esc(v)}" placeholder="Nama calon vendor"><button class="btn s r" onclick="this.parentNode.remove()">×</button></div>`;
+const irow=(a='',b='')=>`<div class="row"><input class="in" value="${esc(a)}" placeholder="Item kerusakan" style="flex:2"><input class="iv" value="${esc(b)}" placeholder="Est. volume" style="flex:1"><button class="btn s r" onclick="this.parentNode.remove()">×</button></div>`;
+async function openForm(cat,id,dup){
+ $('mn').innerHTML=skel();
+ const ed={cat,id:dup?null:id,b:{},items:[],sigs:[],photos:[],rm:[]};
+ try{
+  if(id){ed.b=(await D.list('bakp',{id}))[0]||{};ed.items=(await D.list('bakp_items',{bakp_id:id})).sort((a,b)=>a.urutan-b.urutan);ed.sigs=await D.list('bakp_signatures',{bakp_id:id});if(!dup)ed.photos=await D.list('bakp_photos',{bakp_id:id});if(dup){delete ed.b.id;delete ed.b.no_dokumen;ed.b.status='Draft';ed.sigs=ed.sigs.map(s=>({...s,ttd:null}))}}
+  const[st,vn,sg]=await Promise.all([D.list('stores'),D.list('vendors'),D.list('signers')]);S.ref={st,vn,sg};
+ }catch(e){return toast(e.message)}
+ S.ed=ed;const b=ed.b,c=CAT[cat];
+ $('mn').innerHTML=`<div class="hd"><div><h2>${ed.id?'Edit':'Form'} BAKP - ${c.n}</h2><div class="sub">${ed.b.no_dokumen?esc(ed.b.no_dokumen):'Nomor dokumen dibuat otomatis saat disimpan'}</div></div><button class="btn g" onclick="go('list')">Batal</button></div>
+ <datalist id="dl_s">${S.ref.st.map(x=>`<option value="${esc(x.nama_store)}">`).join('')}</datalist><datalist id="dl_v">${S.ref.vn.map(x=>`<option value="${esc(x.nama_vendor)}">`).join('')}</datalist><datalist id="dl_g">${S.ref.sg.map(x=>`<option value="${esc(x.nama)}">`).join('')}</datalist>
+ <div class="card"><div class="sec">Data Umum - ${c.t}</div><div class="gf">
+ ${fld('tanggal_klarifikasi','Tanggal Klarifikasi *',b.tanggal_klarifikasi,'date')}
+ ${fld('nama_store','Nama Store *',b.nama_store,'text','list="dl_s" onchange="fillStore(this.value)"')}${fld('lokasi','Lokasi (Kota-Provinsi)',b.lokasi)}${fld('masa_sewa_sampai','Masa Sewa Store s/d',b.masa_sewa_sampai,'date')}
+ ${fld('tanggung_jawab','Tanggung Jawab',b.tanggung_jawab)}${fld('jenis_pekerjaan','Jenis Pekerjaan',b.jenis_pekerjaan)}
+ ${fld('maintenance_coordinator','Maintenance Coordinator',b.maintenance_coordinator||(S.u.role==='user'?S.u.nama:''))}${fld('maintenance_officer','Maintenance Officer',b.maintenance_officer)}
+ ${fld('lama_pekerjaan','Lama Pekerjaan setelah PO (hari kerja)',b.lama_pekerjaan,'number','min="0"')}${sel('periode_kerja','Periode Kerja',b.periode_kerja,['Weekday','Weekend'])}
+ ${sel('waktu_pekerjaan','Waktu Pekerjaan',b.waktu_pekerjaan,['06.00 - 10.00','22.00 - 06.00'])}${fld('nomor_k2','Nomor Support Request K2',b.nomor_k2)}</div>
+ <div style="margin-top:14px"><div class="sec" style="font-size:11px;border:0;margin-bottom:6px">Calon Vendor <button class="btn s g" onclick="$('cvs').insertAdjacentHTML('beforeend',vrow(''))">+ Tambah</button></div><div id="cvs">${(b.calon_vendor&&b.calon_vendor.length?b.calon_vendor:['']).map(vrow).join('')}</div></div></div>
+ <div class="card"><div class="sec">Penjelasan Kerusakan / Pekerjaan</div><div style="display:grid;gap:12px">
+ ${ta('identifikasi_masalah','1. Identifikasi Masalah dari Vendor',b.identifikasi_masalah)}
+ <div><div class="sec" style="font-size:11px;border:0;margin-bottom:6px">2. Luas / Jumlah Unit yang Bermasalah <button class="btn s g" onclick="$('its').insertAdjacentHTML('beforeend',irow())">+ Baris</button></div><div id="its">${(ed.items.length?ed.items:[{}]).map(x=>irow(x.item_kerusakan,x.est_volume)).join('')}</div></div>
+ ${ta('metode_teknis','3. Metode Teknis Pekerjaan',b.metode_teknis)}${ta('spesifikasi_material','4. Spesifikasi Material yang Digunakan',b.spesifikasi_material)}
+ ${ta('alat_bantu','5. Alat Bantu yang Digunakan (satu per baris)',(b.alat_bantu||[]).join('\n'),2)}
+ <div class="gf">${fld('jumlah_pekerja','6. Jumlah Pekerja (orang)',b.jumlah_pekerja,'number','min="0"')}${fld('target_selesai','7. Target Selesai oleh Vendor (hari)',b.target_selesai,'number','min="0"')}${fld('lama_garansi','8. Lama Garansi Pekerjaan',b.lama_garansi)}
+ ${sel('pengadaan_material','9. Pengadaan Material',b.pengadaan_material,['Tidak Indent','Indent'])}${fld('lama_pengiriman','10. Lama Pengiriman Material',b.lama_pengiriman)}</div></div></div>
+ <div class="card"><div class="sec">Keterangan Tambahan</div>${ta('keterangan_tambahan','Keterangan',b.keterangan_tambahan)}
+ <div style="margin-top:10px"><button class="btn g" onclick="$('phf').click()"><i data-lucide="camera"></i>Upload Foto (maks. 5, otomatis dikompres)</button><input type="file" id="phf" accept="image/*" multiple hidden onchange="addPh(this)"><span class="sub" id="phc"></span><div class="ph" id="phs"></div></div></div>
+ <div class="card"><div class="sec">Vendor yang Direkomendasikan</div><div class="gf">${fld('vendor_rekomendasi','Vendor Rekomendasi',b.vendor_rekomendasi,'text','list="dl_v"')}</div><div style="margin-top:12px">${ta('alasan','Alasan',b.alasan,2)}</div></div>
+ <div class="card"><div class="sec">Timestamp Tanggal</div><div class="gf">${TS.map(x=>fld(x[0],x[1],b[x[0]],'date')).join('')}</div></div>
+ <div class="card"><div class="sec">Tanda Tangan Digital</div><div class="gf">${c.sig.map((s,i)=>{const o=ed.sigs.find(z=>z.urutan===i);return `<div><div class="sub" style="font-weight:700;text-transform:uppercase">${s[0]} - ${s[1]}</div><input id="sn${i}" list="dl_g" placeholder="Nama penandatangan" value="${esc(o?.nama||'')}" style="margin:6px 0"><canvas class="sg" id="sc${i}" width="400" height="150"></canvas><button class="btn s g" onclick="clrPad(${i})" style="margin-top:6px">Hapus Tanda Tangan</button></div>`}).join('')}</div></div>
+ <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn g" onclick="go('list')">Batal</button><button class="btn d" onclick="saveB('Draft')">Simpan Draft</button><button class="btn" onclick="saveB('${b.status&&b.status!=='Draft'?b.status:'Diajukan'}')">Simpan & Ajukan</button></div>`;
+ S.pads=c.sig.map((s,i)=>{const cv=$('sc'+i),p={c:cv,has:false};initPad(cv,p);const o=ed.sigs.find(z=>z.urutan===i);if(o&&o.ttd){const im=new Image();im.onload=()=>{cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);p.has=true};im.src=o.ttd}return p});
+ rPh();ic();window.scrollTo(0,0);$('mn').scrollTop=0;
+}
+function fillStore(v){const s=S.ref.st.find(x=>x.nama_store===v);if(s){if(!g('lokasi'))$('f_lokasi').value=s.lokasi||'';if(!g('masa_sewa_sampai'))$('f_masa_sewa_sampai').value=s.masa_sewa_sampai||''}}
+function initPad(c,p){const x=c.getContext('2d');x.lineWidth=3;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1f2d27';let d=false;
+ const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.onpointerdown=e=>{d=true;c.setPointerCapture(e.pointerId);const[a,b]=pos(e);x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b+.1);x.stroke();p.has=true;e.preventDefault()};
+ c.onpointermove=e=>{if(!d)return;const[a,b]=pos(e);x.lineTo(a,b);x.stroke();x.beginPath();x.moveTo(a,b)};c.onpointerup=c.onpointercancel=()=>d=false}
+function clrPad(i){const p=S.pads[i];p.c.getContext('2d').clearRect(0,0,p.c.width,p.c.height);p.has=false}
+
+// ---- Foto: kompres otomatis & Google Drive ----
+function comp(file){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{let w=im.width,h=im.height;const m=1280;if(Math.max(w,h)>m){const k=m/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+ const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let q=.75,d=c.toDataURL('image/jpeg',q);while(d.length>400000&&q>.4){q-=.1;d=c.toDataURL('image/jpeg',q)}URL.revokeObjectURL(u);ok(d)};im.onerror=()=>no(new Error('Gagal membaca gambar'));im.src=u})}
+async function addPh(inp){const ph=S.ed.photos,fs=[...inp.files];inp.value='';
+ for(const f of fs){if(ph.length>=5){toast('Maksimal 5 foto');break}try{ph.push({nw:true,url:await comp(f),nama:f.name})}catch(e){toast(e.message)}}rPh()}
+function rPh(){const ph=S.ed.photos;$('phc').textContent=' '+ph.length+'/5 foto';$('phs').innerHTML=ph.map((p,i)=>`<div><img src="${p.url}"><button onclick="rmPh(${i})">×</button></div>`).join('')}
+function rmPh(i){const p=S.ed.photos.splice(i,1)[0];if(!p.nw)S.ed.rm.push(p);rPh()}
+async function drive(act,o){if(!DRIVE_API_URL||DRIVE_API_URL.startsWith('URL_'))throw new Error('DRIVE_API_URL belum diisi');
+ const r=await fetch(DRIVE_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:act,...o})});const j=await r.json();if(!j.ok)throw new Error(j.error||'Gagal akses Google Drive');return j}
+
+// ---- Simpan ----
+async function saveB(status){
+ const e=S.ed;if(!g('tanggal_klarifikasi')||!g('nama_store'))return toast('Tanggal Klarifikasi dan Nama Store wajib diisi');
+ const row={kategori:e.cat,status};TXT.forEach(k=>row[k]=g(k)||null);DT.forEach(k=>row[k]=g(k)||null);NM.forEach(k=>row[k]=g(k)===''?null:parseInt(g(k),10));
+ row.calon_vendor=[...document.querySelectorAll('#cvs .cv')].map(x=>x.value.trim()).filter(Boolean);row.alat_bantu=g('alat_bantu').split('\n').map(x=>x.trim()).filter(Boolean);
+ const its=[...document.querySelectorAll('#its .row')].map(r=>({item_kerusakan:r.querySelector('.in').value.trim(),est_volume:r.querySelector('.iv').value.trim()})).filter(x=>x.item_kerusakan||x.est_volume);
+ const sigs=CAT[e.cat].sig.map((s,i)=>({tahap:s[0],jabatan:s[1],urutan:i,nama:$('sn'+i).value.trim()||null,ttd:S.pads[i].has?S.pads[i].c.toDataURL('image/png'):null}));
+ const btns=document.querySelectorAll('#mn .btn');btns.forEach(b=>b.disabled=true);toast('Menyimpan...');
+ try{
+  let b;if(e.id){b=await D.upd('bakp',e.id,row)}else{row.created_by=S.u.id;row.created_by_name=S.u.nama;b=await D.ins('bakp',row)}
+  await D.delW('bakp_items','bakp_id',b.id);await D.insMany('bakp_items',its.map((x,i)=>({...x,bakp_id:b.id,urutan:i+1})));
+  await D.delW('bakp_signatures','bakp_id',b.id);await D.insMany('bakp_signatures',sigs.map(x=>({...x,bakp_id:b.id})));
+  for(const p of e.rm){await D.del('bakp_photos',p.id);if(!IS_PREVIEW)try{await drive('delete',{id:p.drive_id})}catch(x){}}
+  let n=e.photos.filter(p=>!p.nw).length,warn='';
+  for(const p of e.photos.filter(p=>p.nw)){n++;
+   try{let r;if(IS_PREVIEW)r={drive_id:'preview',url:p.url};else{const j=await drive('upload',{name:`${b.no_dokumen.replace(/\//g,'-')}_foto${n}.jpg`,folder:b.no_dokumen.replace(/\//g,'-'),mime:'image/jpeg',data:p.url.split(',')[1]});r={drive_id:j.id,url:'https://drive.google.com/thumbnail?id='+j.id+'&sz=w800'}}
+    await D.ins('bakp_photos',{bakp_id:b.id,urutan:n,drive_id:r.drive_id,url:r.url,nama:p.nama})}catch(x){warn=' (sebagian foto gagal: '+x.message+')'}}
+  toast('BAKP tersimpan: '+b.no_dokumen+warn);go('list');
+ }catch(x){console.error(x);toast('Gagal menyimpan: '+x.message);btns.forEach(b=>b.disabled=false)}
+}
+
+// ================= CETAK / PREVIEW DOKUMEN =================
+const DOC_CSS=`.dc{font:11px Arial,sans-serif;color:#000;width:100%;max-width:780px;margin:auto}.dc table{width:100%;border-collapse:collapse}.dc td,.dc th{border:1px solid #333;padding:4px 6px;vertical-align:top}.dc .l{width:34%;font-weight:bold}.dc h3{text-align:center;margin:8px 0;font-size:14px}.dc .hh td{text-align:center;font-weight:bold;font-size:10px}.dc .sg td{text-align:center;height:auto}.dc .sg img{height:60px;max-width:100%}.dc .ph{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.dc .ph img{width:150px;height:110px;object-fit:cover;border:1px solid #999}.dc .b{background:#e9e9e9;font-weight:bold}`;
+function docHTML(b,it,sg,ph){const c=CAT[b.kategori],r=(l,v)=>`<tr><td class="l">${l}</td><td>${esc(v||'')}</td></tr>`;
+ return `<div class="dc"><table class="hh"><tr><td style="width:30%">MAINTENANCE DEPARTMENT<br>FORM KLARIFIKASI PEKERJAAN /<br>PENGADAAN BARANG + REKOMENDASI</td><td>KAWAN LAMA RETAIL<br>${c.t}</td><td style="width:22%">${esc(b.no_dokumen)}</td></tr></table>
+ <h3>BERITA ACARA KLARIFIKASI PEKERJAAN</h3>
+ <table>${r('Tanggal Klarifikasi',fd(b.tanggal_klarifikasi))}${r('Nama Store',b.nama_store)}${r('Lokasi (Kota-Provinsi)',b.lokasi)}${r('Masa Sewa Store s/d',fd(b.masa_sewa_sampai))}${r('Tanggung Jawab',b.tanggung_jawab)}${r('Jenis Pekerjaan',b.jenis_pekerjaan)}${r('Maintenance Coordinator',b.maintenance_coordinator)}${r('Maintenance Officer',b.maintenance_officer)}${r('Calon Vendor',(b.calon_vendor||[]).join(', '))}${r('Lama Pekerjaan (setelah turun PO)',b.lama_pekerjaan!=null?b.lama_pekerjaan+' hari kerja':'')}${r('Periode Kerja',b.periode_kerja)}${r('Waktu Pekerjaan',b.waktu_pekerjaan)}${r('Nomor Support Request K2',b.nomor_k2)}</table>
+ <table style="margin-top:6px"><tr class="b"><td colspan="2">NO. PENJELASAN KERUSAKAN / PEKERJAAN</td></tr>${r('1. Identifikasi masalah dari vendor',b.identifikasi_masalah)}
+ <tr><td class="l">2. Luas / jumlah unit yang bermasalah</td><td><table><tr class="b"><td>ITEM KERUSAKAN</td><td>EST VOLUME PEKERJAAN</td></tr>${it.map(x=>`<tr><td>${esc(x.item_kerusakan)}</td><td>${esc(x.est_volume)}</td></tr>`).join('')}</table></td></tr>
+ ${r('3. Metode teknis pekerjaan',b.metode_teknis)}${r('4. Spesifikasi material yang digunakan',b.spesifikasi_material)}${r('5. Alat bantu yang digunakan',(b.alat_bantu||[]).join(', '))}${r('6. Jumlah pekerja',b.jumlah_pekerja!=null?b.jumlah_pekerja+' orang':'')}${r('7. Target selesai oleh vendor',b.target_selesai!=null?b.target_selesai+' hari':'')}${r('8. Lama garansi pekerjaan',b.lama_garansi)}${r('9. Pengadaan material (indent / tidak)',b.pengadaan_material)}${r('10. Lama pengiriman material',b.lama_pengiriman)}</table>
+ <table style="margin-top:6px"><tr class="b"><td colspan="2">KETERANGAN TAMBAHAN</td></tr><tr><td colspan="2" style="white-space:pre-wrap">${esc(b.keterangan_tambahan)}${ph.length?'<div class="ph">'+ph.map(p=>`<img src="${p.url}">`).join('')+'</div>':''}</td></tr>
+ <tr class="b"><td colspan="2">VENDOR YANG DIREKOMENDASIKAN</td></tr>${r('Vendor Rekomendasi',b.vendor_rekomendasi)}${r('Alasan',b.alasan)}</table>
+ <table style="margin-top:6px"><tr class="b"><td>DISCLAIMER</td></tr><tr><td>1. Vendor wajib menalangi biaya deposit kerja (apabila ada).<br>2. Vendor wajib memperhatikan aspek safety dalam memilih metode pekerjaan; apabila saat progress lapangan terjadi kecelakaan kerja, hal tersebut sepenuhnya merupakan tanggung jawab vendor tersebut.</td></tr></table>
+ <table style="margin-top:6px"><tr class="b"><td colspan="2">TIMESTAMP - TANGGAL</td></tr>${TS.map(x=>r(x[1],fd(b[x[0]]))).join('')}</table>
+ <table class="sg" style="margin-top:6px"><tr>${sg.map(s=>`<td class="b">${s.tahap.toUpperCase()}</td>`).join('')}</tr><tr>${sg.map(s=>`<td style="height:70px">${s.ttd?`<img src="${s.ttd}">`:''}</td>`).join('')}</tr><tr>${sg.map(s=>`<td><b>${esc(s.nama||'..........')}</b><br>${esc(s.jabatan)}</td>`).join('')}</tr></table>
+ ${c.lamp?`<p style="margin:8px 0 0"><b>Note Lampiran:</b></p><ol style="margin:2px 0 0 16px;padding:0">${NOTES.map(n=>`<li>${n}</li>`).join('')}</ol>`:''}</div>`}
+async function loadDoc(id){const[b]=await D.list('bakp',{id});const it=(await D.list('bakp_items',{bakp_id:id})).sort((a,x)=>a.urutan-x.urutan),sg=(await D.list('bakp_signatures',{bakp_id:id})).sort((a,x)=>a.urutan-x.urutan),ph=(await D.list('bakp_photos',{bakp_id:id})).sort((a,x)=>a.urutan-x.urutan);return docHTML(b,it,sg,ph)}
+async function showDoc(id){try{const h=await loadDoc(id);modal(`<style>${DOC_CSS}</style><div class="hd"><b>Pratinjau Dokumen</b><div><button class="btn" onclick="printDoc('${id}')"><i data-lucide="printer"></i>Cetak / Simpan PDF</button> <button class="btn g" onclick="closeM()">Tutup</button></div></div><div style="overflow:auto;background:#fff">${h}</div>`,1)}catch(e){toast(e.message)}}
+async function printDoc(id){try{const h=await loadDoc(id),w=window.open('','_blank');if(!w)return toast('Izinkan pop-up untuk mencetak');w.document.write(`<html><head><title>BAKP</title><style>@page{size:A4;margin:10mm}body{margin:0}${DOC_CSS}</style></head><body>${h}</body></html>`);w.document.close();setTimeout(()=>w.print(),600)}catch(e){toast(e.message)}}
+
+// ================= MASTER DATA (Admin) =================
+async function vMst(){
+ const m=MS[S.mt],rows=await D.list(S.mt),cols=m.f.filter(f=>f[2]!=='password');
+ $('mn').innerHTML=`<div class="hd"><div><h2>Master Data</h2><div class="sub">Store, vendor, penandatangan, dan pengguna aplikasi</div></div><button class="btn" onclick="openM(null)"><i data-lucide="plus-circle"></i>Tambah ${m.t}</button></div>
+ <div class="tabs">${Object.keys(MS).map(k=>`<button class="btn s ${S.mt===k?'d':'g'}" onclick="S.mt='${k}';go('mst')">${MS[k].t}</button>`).join('')}</div>
+ <div class="card wr">${rows.length?`<table class="t"><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(c[2]==='date'?fd(r[c[0]]):r[c[0]])}</td>`).join('')}<td style="white-space:nowrap"><button class="btn s g" onclick="openM('${r.id}')"><i data-lucide="pencil"></i></button> <button class="btn s r" onclick="delM('${r.id}')"><i data-lucide="trash-2"></i></button></td></tr>`).join('')}</table>`:'<div class="em">Belum ada data</div>'}</div>`;
+}
+async function openM(id){const m=MS[S.mt],r=id?(await D.list(S.mt,{id}))[0]:{};
+ modal(`<h2 style="margin-bottom:14px">${id?'Edit':'Tambah'} ${m.t}</h2><div style="display:grid;gap:10px">${m.f.map(f=>`<label class="f"><span>${f[1]}${f[2]==='password'&&id?' (kosongkan jika tidak diubah)':''}</span><input id="m_${f[0]}" type="${f[2]||'text'}" value="${f[2]==='password'?'':esc(r[f[0]]||'')}"></label>`).join('')}</div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button class="btn g" onclick="closeM()">Batal</button><button class="btn" onclick="saveM('${id||''}')">Simpan</button></div>`)}
+async function saveM(id){const m=MS[S.mt],row={};m.f.forEach(f=>{const v=$('m_'+f[0]).value.trim();if(f[2]==='password'){if(v)row[f[0]]=v}else row[f[0]]=v||null});
+ if(S.mt==='app_users'&&!id&&!row.password)return toast('Password wajib diisi');if(!row[m.f[0][0]])return toast(m.f[0][1]+' wajib diisi');
+ try{id?await D.upd(S.mt,id,row):await D.ins(S.mt,row);closeM();toast('Data tersimpan');go('mst')}catch(e){toast(e.message)}}
+async function delM(id){if(!confirm('Hapus data ini?'))return;try{await D.del(S.mt,id);toast('Data dihapus');go('mst')}catch(e){toast(e.message)}}
+
+// ================= PENGATURAN =================
+async function vSet(){
+ $('mn').innerHTML=`<div class="hd"><div><h2>Pengaturan</h2><div class="sub">Profil dan keamanan akun</div></div></div>
+ <div class="g2"><div class="card"><div class="sec">Profil</div><p><b>${esc(S.u.nama)}</b></p><p class="sub">Peran: ${S.u.role==='admin'?'Admin (Supabase Auth)':'User'}</p><p class="sub">Catatan Lampiran form LVO &amp; Pengadaan Barang:</p><ol class="sub" style="margin:4px 0 14px 16px;padding:0">${NOTES.map(n=>`<li>${n}</li>`).join('')}</ol><button class="btn r" onclick="logout()"><i data-lucide="log-out"></i>Keluar Akun</button></div>
+ <div class="card"><div class="sec">Ubah Password</div><div style="display:grid;gap:10px">${S.u.role==='user'?'<label class="f"><span>Password Lama</span><input id="pw0" type="password"></label>':''}<label class="f"><span>Password Baru (min. 6 karakter)</span><input id="pw1" type="password"></label><label class="f"><span>Ulangi Password Baru</span><input id="pw2" type="password"></label><button class="btn" onclick="chPw()">Simpan Password</button></div></div></div>`;
+}
+async function chPw(){const a=$('pw1').value,b=$('pw2').value;if(a.length<6)return toast('Password minimal 6 karakter');if(a!==b)return toast('Konfirmasi password tidak sama');
+ if(IS_PREVIEW)return toast('Mode preview: password tidak diubah');
+ try{if(S.u.role==='admin'){const{error}=await sb.auth.updateUser({password:a});if(error)throw error}else{const{data,error}=await sb.rpc('change_user_password',{p_id:S.u.id,p_old:$('pw0').value,p_new:a});if(error)throw error;if(!data)throw new Error('Password lama salah')}
+  toast('Password diperbarui');$('pw1').value=$('pw2').value='';if($('pw0'))$('pw0').value=''}catch(e){toast(e.message)}}
+
+init();
+</script>
