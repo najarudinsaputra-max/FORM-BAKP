@@ -286,7 +286,7 @@ async function showDoc(id){try{const h=await loadDoc(id);modal(`<style>${DOC_CSS
 async function printDoc(id){try{const h=await loadDoc(id),w=window.open('','_blank');if(!w)return toast('Izinkan pop-up untuk mencetak');
 w.document.write(`<html><head><meta charset="utf-8"><title>BAKP</title><style>@page{size:A4 portrait;margin:8mm}html,body{margin:0;padding:0;background:#fff}#w{width:194mm;overflow:hidden}#w .dc{width:194mm;max-width:none;margin:0;transform-origin:top left}${DOC_CSS}</style></head><body><div id="w">${h}</div><script>
 (function(){var d=document.querySelector('.dc'),w=document.getElementById('w'),im=[].slice.call(document.images),n=im.length,done=0,started=false;
-function fit(){var H=Math.floor(281*96/25.4)-6;d.style.transform='none';w.style.height='auto';var h=d.offsetHeight,s=Math.min(1,H/h);d.style.transform='scale('+s+')';w.style.height=Math.floor(h*s)+'px'}
+function fit(){var W=Math.floor(194*96/25.4),H=Math.floor(281*96/25.4)-6,s=1,lo=.3,hi=1,k,m,h;d.style.transform='none';w.style.height='auto';d.style.width=W+'px';if(d.offsetHeight>H){for(k=0;k<14;k++){m=(lo+hi)/2;d.style.width=(W/m)+'px';if(d.offsetHeight*m<=H)lo=m;else hi=m}s=lo}d.style.width=(W/s)+'px';h=d.offsetHeight;d.style.transform='scale('+s+')';w.style.height=Math.floor(h*s)+'px'}
 function go(){if(started)return;started=true;fit();setTimeout(function(){window.print()},250)}
 function ok(){done++;if(done>=n)go()}
 if(!n)go();else{
