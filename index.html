@@ -196,7 +196,13 @@ async function vList(){
  <td style="white-space:nowrap"><button class="btn s g" title="Lihat/Cetak" onclick="showDoc('${r.id}')"><i data-lucide="printer"></i></button> <button class="btn s g" title="Edit" onclick="openForm('${r.kategori}','${r.id}')"><i data-lucide="pencil"></i></button> <button class="btn s g" title="Duplikat" onclick="openForm('${r.kategori}','${r.id}',1)"><i data-lucide="copy"></i></button> <button class="btn s r" title="Hapus" onclick="delB('${r.id}')"><i data-lucide="trash-2"></i></button></td></tr>`).join('')}</table>`:'<div class="em">Belum ada data</div>'}</div></div>`;
 }
 async function setSt(id,s){try{await D.upd('bakp',id,{status:s});toast('Status diperbarui')}catch(e){toast(e.message)}}
-async function delB(id){if(!confirm('Hapus BAKP ini beserta lampirannya?'))return;try{const ph=await D.list('bakp_photos',{bakp_id:id});for(const p of ph)if(!IS_PREVIEW)try{await drive('delete',{id:p.drive_id})}catch(e){}await D.del('bakp',id);toast('BAKP dihapus');go('list')}catch(e){toast(e.message)}}
+async function delB(id){if(!confirm('Hapus BAKP ini beserta foto di Google Drive?'))return;
+ try{const[b]=await D.list('bakp',{id}),ph=await D.list('bakp_photos',{bakp_id:id});let fail=0,fold=true;
+  if(!IS_PREVIEW){if(ph.length)toast('Menghapus foto di Google Drive...');
+   for(const x of ph){try{await drive('delete',{id:x.drive_id})}catch(e){fail++}}
+   try{await drive('delete_folder',{folder:String(b.no_dokumen).replace(/\//g,'-')})}catch(e){fold=false}}
+  await D.del('bakp',id);
+  toast(!IS_PREVIEW&&ph.length&&fail&&!fold?`BAKP dihapus, tetapi ${fail} foto di Drive gagal dihapus`:'BAKP dan foto di Drive dihapus');go('list')}catch(e){toast(e.message)}}
 
 // ================= FORM BAKP =================
 const fld=(id,l,v,t='text',x='')=>`<label class="f"><span>${l}</span><input id="f_${id}" type="${t}" value="${esc(v??'')}" ${x}></label>`;
@@ -268,8 +274,8 @@ async function saveB(status){
   let b;if(e.id){b=await D.upd('bakp',e.id,row)}else{row.created_by=S.u.id;row.created_by_name=S.u.nama;b=await D.ins('bakp',row)}
   await D.delW('bakp_items','bakp_id',b.id);await D.insMany('bakp_items',its.map((x,i)=>({...x,bakp_id:b.id,urutan:i+1})));
   await D.delW('bakp_signatures','bakp_id',b.id);await D.insMany('bakp_signatures',sigs.map(x=>({...x,bakp_id:b.id})));
-  for(const p of e.rm){await D.del('bakp_photos',p.id);if(!IS_PREVIEW)try{await drive('delete',{id:p.drive_id})}catch(x){}}
-  let n=e.photos.filter(p=>!p.nw).length,warn='';
+  let warn='';for(const p of e.rm){await D.del('bakp_photos',p.id);if(!IS_PREVIEW)try{await drive('delete',{id:p.drive_id})}catch(x){warn=' (sebagian foto lama gagal dihapus dari Drive)'}}
+  let n=e.photos.filter(p=>!p.nw).length;
   for(const p of e.photos.filter(p=>p.nw)){n++;
    try{let r;if(IS_PREVIEW)r={drive_id:'preview',url:p.url};else{const j=await drive('upload',{name:`${b.no_dokumen.replace(/\//g,'-')}_foto${n}.jpg`,folder:b.no_dokumen.replace(/\//g,'-'),mime:'image/jpeg',data:p.url.split(',')[1]});r={drive_id:j.id,url:'https://drive.google.com/thumbnail?id='+j.id+'&sz=w800'}}
     await D.ins('bakp_photos',{bakp_id:b.id,urutan:n,drive_id:r.drive_id,url:r.url,nama:p.nama})}catch(x){warn=' (sebagian foto gagal: '+x.message+')'}}
