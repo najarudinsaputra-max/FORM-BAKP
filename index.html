@@ -205,7 +205,7 @@ async function vList(){
  <td style="white-space:nowrap"><button class="btn s g" title="Lihat/Cetak" onclick="showDoc('${r.id}')"><i data-lucide="printer"></i></button> <button class="btn s g" title="Edit" onclick="openForm('${r.kategori}','${r.id}')"><i data-lucide="pencil"></i></button> <button class="btn s g" title="Duplikat" onclick="openForm('${r.kategori}','${r.id}',1)"><i data-lucide="copy"></i></button> <button class="btn s r" title="Hapus" onclick="delB('${r.id}')"><i data-lucide="trash-2"></i></button></td></tr>`).join('')}</table>`:'<div class="em">Belum ada data</div>'}</div></div>`;
 }
 async function setSt(id,s){try{await D.upd('bakp',id,{status:s});toast('Status diperbarui')}catch(e){toast(e.message)}}
-async function delB(id){if(!confirm('Hapus BAKP ini beserta foto di Google Drive?'))return;
+async function delB(id){if(!confirm('Hapus BAKP ini beserta foto dan lampiran di Google Drive?'))return;
  try{const[b]=await D.list('bakp',{id}),ph=await D.list('bakp_photos',{bakp_id:id});let fail=0,fold=true;
   if(!IS_PREVIEW){if(ph.length)toast('Menghapus foto di Google Drive...');
    for(const x of ph){try{await drive('delete',{id:x.drive_id})}catch(e){fail++}}
@@ -222,9 +222,9 @@ const vrow=v=>`<div class="row"><input class="cv" list="dl_v" value="${esc(v)}" 
 const irow=(a='',b='')=>`<div class="row"><input class="in" value="${esc(a)}" placeholder="Item kerusakan" style="flex:2"><input class="iv" value="${esc(b)}" placeholder="Est. volume" style="flex:1"><button class="btn s r" onclick="this.parentNode.remove()">×</button></div>`;
 async function openForm(cat,id,dup){
  $('mn').innerHTML=skel();
- const ed={cat,id:dup?null:id,b:{},items:[],sigs:[],photos:[],rm:[]};
+ const ed={cat,id:dup?null:id,b:{},items:[],sigs:[],photos:[],files:[],pages:[],rm:[]};
  try{
-  if(id){ed.b=(await D.list('bakp',{id}))[0]||{};ed.items=(await D.list('bakp_items',{bakp_id:id})).sort((a,b)=>a.urutan-b.urutan);ed.sigs=await D.list('bakp_signatures',{bakp_id:id});if(!dup)ed.photos=await D.list('bakp_photos',{bakp_id:id});if(dup){delete ed.b.id;delete ed.b.no_dokumen;ed.b.status='Draft';ed.sigs=ed.sigs.map(s=>({...s,ttd:null}))}}
+  if(id){ed.b=(await D.list('bakp',{id}))[0]||{};ed.items=(await D.list('bakp_items',{bakp_id:id})).sort((a,b)=>a.urutan-b.urutan);ed.sigs=await D.list('bakp_signatures',{bakp_id:id});if(!dup){const all=(await D.list('bakp_photos',{bakp_id:id})).sort((a,x)=>a.urutan-x.urutan);ed.photos=all.filter(p=>!isFile(p)&&!isPage(p));ed.files=all.filter(isFile);ed.pages=all.filter(isPage)}if(dup){delete ed.b.id;delete ed.b.no_dokumen;ed.b.status='Draft';ed.sigs=ed.sigs.map(s=>({...s,ttd:null}))}}
   const[st,vn,sg]=await Promise.all([D.list('stores'),D.list('vendors'),D.list('signers')]);S.ref={st,vn,sg};
  }catch(e){return toast(e.message)}
  S.ed=ed;const b=ed.b,c=CAT[cat];
@@ -250,9 +250,10 @@ async function openForm(cat,id,dup){
  <div class="card"><div class="sec">Vendor yang Direkomendasikan</div><div class="gf">${fld('vendor_rekomendasi','Vendor Rekomendasi',b.vendor_rekomendasi,'text','list="dl_v"')}</div><div style="margin-top:12px">${ta('alasan','Alasan',b.alasan,2)}</div></div>
  <div class="card"><div class="sec">Timestamp Tanggal</div><div class="gf">${TS.map(x=>fld(x[0],x[1],b[x[0]],'date')).join('')}</div></div>
  <div class="card"><div class="sec">Tanda Tangan Digital</div><div class="gf">${c.sig.map((s,i)=>{const o=ed.sigs.find(z=>z.urutan===i);return `<div><div class="sub" style="font-weight:700;text-transform:uppercase">${s[0]} - ${s[1]}</div><input id="sn${i}" list="dl_g" placeholder="Nama penandatangan" value="${esc(o?.nama||'')}" style="margin:6px 0"><canvas class="sg" id="sc${i}" width="600" height="225"></canvas><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn s g" onclick="$('su${i}').click()"><i data-lucide="upload"></i>Upload JPG</button><button class="btn s g" onclick="clrPad(${i})"><i data-lucide="eraser"></i>Hapus</button><input type="file" id="su${i}" accept="image/jpeg,image/png,.jpg,.jpeg" hidden onchange="upSig(${i},this)"></div><div class="sub" style="margin-top:4px">Tanda tangan langsung di kotak, atau upload file JPG.</div></div>`}).join('')}</div></div>
+ <div class="card"><div class="sec">Lampiran Dokumen (PDF / JPG)</div><button class="btn g" onclick="$('flf').click()"><i data-lucide="paperclip"></i>Upload File PDF / JPG</button><input type="file" id="flf" accept="application/pdf,image/jpeg,.pdf,.jpg,.jpeg" multiple hidden onchange="addFile(this)"><div class="sub" style="margin-top:6px">Maksimal ${MAX_FILE} file, masing-masing maksimal ${MAX_MB} MB. <span id="flc"></span></div><div id="fls" style="margin-top:8px"></div></div>
  <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn g" onclick="go('list')">Batal</button><button class="btn d" onclick="saveB('Draft')">Simpan Draft</button><button class="btn" onclick="saveB('${b.status&&b.status!=='Draft'?b.status:'Diajukan'}')">Simpan & Ajukan</button></div>`;
  S.pads=c.sig.map((s,i)=>{const cv=$('sc'+i),p={c:cv,has:false};initPad(cv,p);const o=ed.sigs.find(z=>z.urutan===i);if(o&&o.ttd){const im=new Image();im.onload=()=>{cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);p.has=true};im.src=o.ttd}return p});
- rPh();ic();window.scrollTo(0,0);$('mn').scrollTop=0;
+ rPh();rFl();ic();window.scrollTo(0,0);$('mn').scrollTop=0;
 }
 function fillStore(v){const s=S.ref.st.find(x=>x.nama_store===v);if(s){if(!g('lokasi'))$('f_lokasi').value=s.lokasi||'';if(!g('masa_sewa_sampai'))$('f_masa_sewa_sampai').value=s.masa_sewa_sampai||''}}
 function initPad(c,p){const x=c.getContext('2d');x.lineWidth=4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1f2d27';let d=false;
@@ -273,6 +274,32 @@ async function addPh(inp){const ph=S.ed.photos,fs=[...inp.files];inp.value='';
  for(const f of fs){if(ph.length>=5){toast('Maksimal 5 foto');break}try{ph.push({nw:true,url:await comp(f),nama:f.name})}catch(e){toast(e.message)}}rPh()}
 function rPh(){const ph=S.ed.photos;$('phc').textContent=' '+ph.length+'/5 foto';$('phs').innerHTML=ph.map((p,i)=>`<div><img src="${p.url}"><button onclick="rmPh(${i})">×</button></div>`).join('')}
 function rmPh(i){const p=S.ed.photos.splice(i,1)[0];if(!p.nw)S.ed.rm.push(p);rPh()}
+// ---- Lampiran PDF / JPG (disimpan di tabel bakp_photos, dibedakan dari URL) ----
+const MAX_FILE=5,MAX_MB=10,MAX_PAGE=10;
+function isFile(p){return /\/file\/d\/|^data:application\/pdf|#lampiran$/.test(p.url||'')}
+const readURL=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(new Error('Gagal membaca file'));r.readAsDataURL(f)});
+const fileLink=p=>`<a href="${esc(p.url)}" ${p.url.startsWith('data:')?`download="${esc(p.nama)}"`:'target="_blank" rel="noopener"'} style="color:#3F5148;font-weight:700;word-break:break-all">${esc(p.nama)}</a>`;
+const isPage=p=>/#pg:/.test(p.url||''),keyOf=p=>p.drive_id==='preview'?'preview'+p.urutan:p.drive_id;
+// PDF diubah menjadi gambar per halaman agar bisa ikut tercetak
+let pdfLib;
+function loadPdfLib(){return pdfLib||(pdfLib=new Promise((ok,no)=>{const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',sc=document.createElement('script');sc.src=base+'pdf.min.js';sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';ok(window.pdfjsLib)};sc.onerror=()=>{pdfLib=null;sc.remove();no(new Error('Gagal memuat pembaca PDF'))};document.head.appendChild(sc)}))}
+async function pdfPages(url){const lib=await loadPdfLib(),bin=atob(url.split(',')[1]),doc=await lib.getDocument({data:Uint8Array.from(bin,c=>c.charCodeAt(0)),isEvalSupported:false}).promise,out=[];
+ if(doc.numPages>MAX_PAGE)toast('Hanya '+MAX_PAGE+' halaman pertama PDF yang akan dicetak');
+ for(let i=1;i<=Math.min(doc.numPages,MAX_PAGE);i++){const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:1600/Math.max(v1.width,v1.height)}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:vp}).promise;out.push(c.toDataURL('image/jpeg',.82))}
+ return out}
+// Halaman lampiran untuk pratinjau & cetak
+function lampHTML(all){const by=(a,x)=>a.urutan-x.urutan,pages=all.filter(isPage).sort(by);
+ const img=(p,t)=>{const id=p.drive_id&&p.drive_id!=='preview'?p.drive_id:'';return `<div class="lp"><p>Lampiran: ${esc(t)}</p><img src="${id?'https://drive.google.com/thumbnail?id='+id+'&sz=w2000':p.url}" data-id="${id}" referrerpolicy="no-referrer"></div>`};
+ return all.filter(isFile).sort(by).map(f=>{const pg=pages.filter(p=>p.url.endsWith('#pg:'+keyOf(f)));return pg.length?pg.map(p=>img(p,p.nama)).join(''):img(f,f.nama)}).join('')}
+
+async function addFile(inp){const fl=S.ed.files,fs=[...inp.files];inp.value='';
+ for(const f of fs){if(fl.length>=MAX_FILE){toast('Maksimal '+MAX_FILE+' file');break}
+  const pdf=/\.pdf$/i.test(f.name);if(!pdf&&!/\.jpe?g$/i.test(f.name)){toast(f.name+': hanya PDF atau JPG');continue}
+  if(f.size>MAX_MB*1048576){toast(f.name+': lebih dari '+MAX_MB+' MB');continue}
+  try{const mime=pdf?'application/pdf':'image/jpeg',d=(await readURL(f)).split(',')[1];fl.push({nw:true,nama:f.name,mime,url:'data:'+mime+';base64,'+d+(pdf?'':'#lampiran')})}catch(e){toast(e.message)}}rFl()}
+function rFl(){const fl=S.ed.files;$('flc').textContent=fl.length+'/'+MAX_FILE+' file';$('fls').innerHTML=fl.map((p,i)=>`<div class="row"><div style="flex:1;min-width:0">${fileLink(p)}</div><button class="btn s r" onclick="rmFl(${i})">×</button></div>`).join('')}
+function rmFl(i){const p=S.ed.files.splice(i,1)[0];if(!p.nw)S.ed.rm.push(p,...S.ed.pages.filter(x=>x.url.endsWith('#pg:'+keyOf(p))));rFl()}
+
 async function drive(act,o){if(!DRIVE_API_URL||DRIVE_API_URL.startsWith('URL_'))throw new Error('DRIVE_API_URL belum diisi');
  const r=await fetch(DRIVE_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:act,...o})});const j=await r.json();if(!j.ok)throw new Error(j.error||'Gagal akses Google Drive');return j}
 
@@ -293,12 +320,22 @@ async function saveB(status){
   for(const p of e.photos.filter(p=>p.nw)){n++;
    try{let r;if(IS_PREVIEW)r={drive_id:'preview',url:p.url};else{const j=await drive('upload',{name:`${b.no_dokumen.replace(/\//g,'-')}_foto${n}.jpg`,folder:b.no_dokumen.replace(/\//g,'-'),mime:'image/jpeg',data:p.url.split(',')[1]});r={drive_id:j.id,url:'https://drive.google.com/thumbnail?id='+j.id+'&sz=w800'}}
     await D.ins('bakp_photos',{bakp_id:b.id,urutan:n,drive_id:r.drive_id,url:r.url,nama:p.nama})}catch(x){warn=' (sebagian foto gagal: '+x.message+')'}}
+  let h=Math.max(200,...e.pages.map(p=>p.urutan||0));
+  let u=Math.max(100,...e.files.filter(p=>!p.nw).map(p=>p.urutan||0));
+  for(const p of e.files.filter(p=>p.nw)){u++;
+   try{let r;if(IS_PREVIEW)r={drive_id:'preview',url:p.url};else{toast('Mengunggah '+p.nama+'...');const dir=b.no_dokumen.replace(/\//g,'-'),j=await drive('upload',{name:`${dir}_lampiran${u-100}_${p.nama}`,folder:dir,mime:p.mime,data:p.url.split(',')[1].split('#')[0]});r={drive_id:j.id,url:'https://drive.google.com/file/d/'+j.id+'/view'}}
+    await D.ins('bakp_photos',{bakp_id:b.id,urutan:u,drive_id:r.drive_id,url:r.url,nama:p.nama});
+    if(p.mime==='application/pdf'){const key=IS_PREVIEW?'preview'+u:r.drive_id,dir=b.no_dokumen.replace(/\//g,'-'),pg=await pdfPages(p.url);
+     for(let i=0;i<pg.length;i++){h++;toast(`Menyiapkan halaman cetak ${i+1}/${pg.length}...`);let q={drive_id:'preview',url:pg[i]};
+      if(!IS_PREVIEW){const j=await drive('upload',{name:`${dir}_lampiran${u-100}_hal${i+1}.jpg`,folder:dir,mime:'image/jpeg',data:pg[i].split(',')[1]});q={drive_id:j.id,url:'https://drive.google.com/thumbnail?id='+j.id+'&sz=w2000'}}
+      await D.ins('bakp_photos',{bakp_id:b.id,urutan:h,drive_id:q.drive_id,url:q.url+'#pg:'+key,nama:`${p.nama} - hal ${i+1}`})}}
+   }catch(x){warn+=' (lampiran '+p.nama+' gagal: '+x.message+')'}}
   toast('BAKP tersimpan: '+b.no_dokumen+warn);go('list');
  }catch(x){console.error(x);toast('Gagal menyimpan: '+x.message);btns.forEach(b=>b.disabled=false)}
 }
 
 // ================= CETAK / PREVIEW DOKUMEN =================
-const DOC_CSS=`.dc{font:10px Arial,sans-serif;color:#000;width:100%;max-width:780px;margin:auto}.dc table{width:100%;border-collapse:collapse}.dc td,.dc th{border:1px solid #333;padding:2px 5px;vertical-align:top}.dc .l{width:34%;font-weight:bold}.dc h3{text-align:center;margin:5px 0;font-size:13px}.dc .hh td{text-align:center;font-weight:bold;font-size:9px}.dc .sg td{text-align:center}.dc .sg img{height:46px;max-width:100%}.dc .dph{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.dc .dph img{width:135px;height:95px;object-fit:cover;border:1px solid #999}.dc .b{background:#e9e9e9;font-weight:bold}`;
+const DOC_CSS=`.dc{font:10px Arial,sans-serif;color:#000;width:100%;max-width:780px;margin:auto}.dc table{width:100%;border-collapse:collapse}.dc td,.dc th{border:1px solid #333;padding:2px 5px;vertical-align:top}.dc .l{width:34%;font-weight:bold}.dc h3{text-align:center;margin:5px 0;font-size:13px}.dc .hh td{text-align:center;font-weight:bold;font-size:9px}.dc .sg td{text-align:center}.dc .sg img{height:46px;max-width:100%}.dc .dph{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.dc .dph img{width:135px;height:95px;object-fit:cover;border:1px solid #999}.dc .b{background:#e9e9e9;font-weight:bold}.lp{break-before:page;page-break-before:always;text-align:center;font:10px Arial,sans-serif;color:#000}.lp p{margin:0 0 4px;font-weight:bold}.lp img{max-width:100%;max-height:265mm}`;
 function docHTML(b,it,sg,ph){const c=CAT[b.kategori],r=(l,v)=>`<tr><td class="l">${l}</td><td>${esc(v||'')}</td></tr>`;
  return `<div class="dc"><table class="hh"><tr><td style="width:30%">MAINTENANCE DEPARTMENT<br>FORM KLARIFIKASI PEKERJAAN /<br>PENGADAAN BARANG + REKOMENDASI</td><td>KAWAN LAMA RETAIL<br>${c.t}</td><td style="width:22%">${esc(b.no_dokumen)}</td></tr></table>
  <h3>BERITA ACARA KLARIFIKASI PEKERJAAN</h3>
@@ -312,10 +349,11 @@ function docHTML(b,it,sg,ph){const c=CAT[b.kategori],r=(l,v)=>`<tr><td class="l"
  <table style="margin-top:6px"><tr class="b"><td colspan="2">TIMESTAMP - TANGGAL</td></tr>${TS.map(x=>r(x[1],fd(b[x[0]]))).join('')}</table>
  <table class="sg" style="margin-top:6px"><tr>${sg.map(s=>`<td class="b">${s.tahap.toUpperCase()}</td>`).join('')}</tr><tr>${sg.map(s=>`<td style="height:50px">${s.ttd?`<img src="${s.ttd}">`:''}</td>`).join('')}</tr><tr>${sg.map(s=>`<td><b>${esc(s.nama||'..........')}</b><br>${esc(s.jabatan)}</td>`).join('')}</tr></table>
  ${c.lamp?`<p style="margin:8px 0 0"><b>Note Lampiran:</b></p><ol style="margin:2px 0 0 16px;padding:0">${NOTES.map(n=>`<li>${n}</li>`).join('')}</ol>`:''}</div>`}
-async function loadDoc(id){const[b]=await D.list('bakp',{id});const it=(await D.list('bakp_items',{bakp_id:id})).sort((a,x)=>a.urutan-x.urutan),sg=(await D.list('bakp_signatures',{bakp_id:id})).sort((a,x)=>a.urutan-x.urutan),ph=(await D.list('bakp_photos',{bakp_id:id})).sort((a,x)=>a.urutan-x.urutan);return docHTML(b,it,sg,ph)}
-async function showDoc(id){try{const h=await loadDoc(id);modal(`<style>${DOC_CSS}</style><div class="hd"><b>Pratinjau Dokumen</b><div><button class="btn" onclick="printDoc('${id}')"><i data-lucide="printer"></i>Cetak / Simpan PDF</button> <button class="btn g" onclick="closeM()">Tutup</button></div></div><div style="overflow:auto;background:#fff">${h}</div>`,1);document.querySelectorAll('#mdl .dc img[data-id]').forEach(i=>i.addEventListener('error',()=>{if(i.dataset.id&&!i.dataset.f){i.dataset.f=1;i.src='https://lh3.googleusercontent.com/d/'+i.dataset.id+'=w800'}}))}catch(e){toast(e.message)}}
-async function printDoc(id){try{const h=await loadDoc(id),w=window.open('','_blank');if(!w)return toast('Izinkan pop-up untuk mencetak');
-w.document.write(`<html><head><meta charset="utf-8"><title>BAKP</title><style>@page{size:A4 portrait;margin:8mm}html,body{margin:0;padding:0;background:#fff}#w{width:194mm;overflow:hidden}#w .dc{width:194mm;max-width:none;margin:0;transform-origin:top left}${DOC_CSS}</style></head><body><div id="w">${h}</div><script>
+async function loadDoc(id){const[b]=await D.list('bakp',{id});const it=(await D.list('bakp_items',{bakp_id:id})).sort((a,x)=>a.urutan-x.urutan),sg=(await D.list('bakp_signatures',{bakp_id:id})).sort((a,x)=>a.urutan-x.urutan),ph=(await D.list('bakp_photos',{bakp_id:id})).sort((a,x)=>a.urutan-x.urutan);return docHTML(b,it,sg,ph.filter(p=>!isFile(p)&&!isPage(p)))}
+const loadLamp=async id=>lampHTML(await D.list('bakp_photos',{bakp_id:id}));
+async function showDoc(id){try{const h=await loadDoc(id),lp=await loadLamp(id),fl=(await D.list('bakp_photos',{bakp_id:id})).filter(isFile);modal(`<style>${DOC_CSS}</style><div class="hd"><b>Pratinjau Dokumen</b><div><button class="btn" onclick="printDoc('${id}')"><i data-lucide="printer"></i>Cetak / Simpan PDF</button> <button class="btn g" onclick="closeM()">Tutup</button></div></div>${fl.length?`<div style="margin-bottom:12px"><b>Lampiran:</b>${fl.map(p=>`<div>${fileLink(p)}</div>`).join('')}</div>`:''}<div style="overflow:auto;background:#fff">${h}${lp}</div>`,1);document.querySelectorAll('#mdl .dc img[data-id],#mdl .lp img[data-id]').forEach(i=>i.addEventListener('error',()=>{if(i.dataset.id&&!i.dataset.f){i.dataset.f=1;i.src='https://lh3.googleusercontent.com/d/'+i.dataset.id+'=w800'}}))}catch(e){toast(e.message)}}
+async function printDoc(id){try{const w=window.open('','_blank');if(!w)return toast('Izinkan pop-up untuk mencetak');const h=await loadDoc(id),lp=await loadLamp(id);
+w.document.write(`<html><head><meta charset="utf-8"><title>BAKP</title><style>@page{size:A4 portrait;margin:8mm}html,body{margin:0;padding:0;background:#fff}#w{width:194mm;overflow:hidden}#w .dc{width:194mm;max-width:none;margin:0;transform-origin:top left}${DOC_CSS}</style></head><body><div id="w">${h}</div>${lp}<script>
 (function(){var d=document.querySelector('.dc'),w=document.getElementById('w'),im=[].slice.call(document.images),n=im.length,done=0,started=false;
 function fit(){var W=Math.floor(194*96/25.4),H=Math.floor(281*96/25.4)-6,s=1,lo=.3,hi=1,k,m,h;d.style.transform='none';w.style.height='auto';d.style.width=W+'px';if(d.offsetHeight>H){for(k=0;k<14;k++){m=(lo+hi)/2;d.style.width=(W/m)+'px';if(d.offsetHeight*m<=H)lo=m;else hi=m}s=lo}d.style.width=(W/s)+'px';h=d.offsetHeight;d.style.transform='scale('+s+')';w.style.height=Math.floor(h*s)+'px'}
 function go(){if(started)return;started=true;fit();setTimeout(function(){window.print()},250)}
@@ -325,7 +363,7 @@ if(!n)go();else{
   function bad(){if(i.dataset.id&&!i.dataset.f){i.dataset.f=1;i.src='https://lh3.googleusercontent.com/d/'+i.dataset.id+'=w800'}else f()}
   i.addEventListener('load',f);i.addEventListener('error',bad);
   if(i.complete){if(i.naturalWidth)f();else bad()}});
- setTimeout(go,15000)}
+ setTimeout(go,30000)}
 })();<\/script></body></html>`);w.document.close()}catch(e){toast(e.message)}}
 
 // ================= MASTER DATA (Admin) =================
