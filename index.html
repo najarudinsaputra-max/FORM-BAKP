@@ -313,7 +313,7 @@ async function openForm(cat,id,dup){
  <div class="card"><div class="sec">Lampiran Dokumen (PDF / JPG)</div><button class="btn g" onclick="$('flf').click()"><i data-lucide="paperclip"></i>Upload File PDF / JPG</button><input type="file" id="flf" accept="application/pdf,image/jpeg,.pdf,.jpg,.jpeg" multiple hidden onchange="addFile(this)"><div class="sub" style="margin-top:6px">Maksimal ${MAX_FILE} file, masing-masing maksimal ${MAX_MB} MB. <span id="flc"></span></div><div id="fls" style="margin-top:8px"></div></div>
  <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn g" onclick="go('list')">Batal</button><button class="btn d" onclick="saveB('Draft')">Simpan Draft</button><button class="btn" onclick="saveB('${b.status&&b.status!=='Draft'?b.status:'Diajukan'}')">Simpan & Ajukan</button></div>`;
  S.pads=c.sig.map((s,i)=>{const cv=$('sc'+i),p={c:cv,has:false};initPad(cv,p);const o=ed.sigs.find(z=>z.urutan===i);if(o&&o.ttd){const im=new Image();im.onload=()=>{cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);p.has=true};im.src=o.ttd}return p});
- rPh();rFl();ic();window.scrollTo(0,0);$('mn').scrollTop=0;
+ rPh();rFl();initSpec();ic();window.scrollTo(0,0);$('mn').scrollTop=0;
 }
 function fillStore(v){const s=S.ref.st.find(x=>x.nama_store===v);if(s){if(!g('lokasi'))$('f_lokasi').value=s.lokasi||'';if(!g('masa_sewa_sampai'))$('f_masa_sewa_sampai').value=s.masa_sewa_sampai||''}}
 function initPad(c,p){const x=c.getContext('2d');x.lineWidth=4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1f2d27';let d=false;
@@ -402,9 +402,16 @@ const DOC_CSS=`.dc{font:10px Arial,sans-serif;color:#000;width:100%;max-width:78
 // Pecah teks "-A -B" / per baris menjadi daftar berurutan
 const splitList=v=>String(v||'').split(/\r?\n/).flatMap(l=>l.split(/(?:^|\s)[-•](?=\S)|^\s*[-•]\s+/)).map(x=>x.trim().replace(/^\d+[.)]\s+/,'')).filter(Boolean);
 // Pisahkan uraian dan satuan: "Ducting = 17,2 m2" atau "Ducting 17,2 m2"
-const splitSat=x=>{const i=x.lastIndexOf('=');if(i>-1)return[x.slice(0,i).trim(),x.slice(i+1).trim()];const m=x.match(/^(.*?)\s+(\d+(?:[.,]\d+)?\s*(?:m2|m²|m3|m|pcs|bh|buah|ls|unit|set|lot|kg|btg|roll|lbr))$/i);return m?[m[1],m[2]]:[x,'']};
+const splitSat=x=>{const j=x.indexOf('||');if(j>-1)return[x.slice(0,j).trim(),x.slice(j+2).trim()];const i=x.lastIndexOf('=');if(i>-1)return[x.slice(0,i).trim(),x.slice(i+1).trim()];const m=x.match(/^(.*?)\s+(\d+(?:[.,]\d+)?\s*(?:m2|m²|m3|m|pcs|bh|buah|ls|unit|set|lot|kg|btg|roll|lbr))$/i);return m?[m[1],m[2]]:[x,'']};
 const metodeHTML=v=>{const a=splitList(v);return a.map((x,i)=>`<div>${a.length>1?i+1+'. ':''}${esc(x)}</div>`).join('')};
-const specHTML=v=>{const a=splitList(v);return a.length?`<table class="sp2"><tr class="b"><td>SPESIFIKASI MATERIAL</td><td style="width:24%">SATUAN</td></tr>${a.map((x,i)=>{const[d,q]=splitSat(x);return `<tr><td>${a.length>1?i+1+'. ':''}${esc(d)}</td><td>${esc(q)}</td></tr>`}).join('')}</table>`:''};
+const specItems=v=>String(v||'').includes('||')?String(v).split(/\r?\n/).filter(x=>x.trim()):splitList(v);
+const specHTML=v=>{const a=specItems(v);return a.length?`<table class="sp2"><tr class="b"><td>SPESIFIKASI MATERIAL</td><td style="width:24%">SATUAN</td></tr>${a.map((x,i)=>{const[d,q]=splitSat(x);return `<tr><td>${a.length>1?i+1+'. ':''}${esc(d)}</td><td>${esc(q)}</td></tr>`}).join('')}</table>`:''};
+// ---- Isian spesifikasi material 2 kolom (disimpan sebagai "spesifikasi||satuan" per baris) ----
+const spRow=(d='',q='')=>`<div class="row spr"><input class="spd" placeholder="Spesifikasi material" value="${esc(d)}" oninput="spSync()" style="flex:3;min-width:0"><input class="spq" placeholder="Satuan (mis. 17,2 m2)" value="${esc(q)}" oninput="spSync()" style="flex:1;min-width:0"><button type="button" class="btn s r" onclick="this.parentNode.remove();spSync()">×</button></div>`;
+function spSync(){$('f_spesifikasi_material').value=[...document.querySelectorAll('#sprs .spr')].map(r=>{const d=r.querySelector('.spd').value.trim(),q=r.querySelector('.spq').value.trim();return d||q?d+'||'+q:''}).filter(Boolean).join('\n')}
+function spAdd(){$('sprs').insertAdjacentHTML('beforeend',spRow());$('sprs').lastElementChild.querySelector('.spd').focus()}
+function initSpec(){const t=$('f_spesifikasi_material');if(!t)return;const lb=t.closest('label'),rows=specItems(t.value).map(splitSat);lb.style.display='none';
+ lb.insertAdjacentHTML('afterend',`<div class="f" style="grid-column:1/-1"><span>4. Spesifikasi Material yang Digunakan</span><div id="sprs">${(rows.length?rows:[['','']]).map(r=>spRow(r[0],r[1])).join('')}</div><button type="button" class="btn s g" style="margin-top:6px" onclick="spAdd()">+ Tambah Baris</button></div>`);spSync()}
 function docHTML(b,it,sg,ph){const c=CAT[b.kategori],r=(l,v)=>`<tr><td class="l">${l}</td><td>${esc(v||'')}</td></tr>`;
  return `<div class="dc"><table class="hh"><tr><td style="width:30%">MAINTENANCE DEPARTMENT<br>FORM KLARIFIKASI PEKERJAAN /<br>PENGADAAN BARANG + REKOMENDASI</td><td>KAWAN LAMA RETAIL<br>${c.t}</td><td style="width:22%">${esc(b.no_dokumen)}</td></tr></table>
  <h3>BERITA ACARA KLARIFIKASI PEKERJAAN</h3>
